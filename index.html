@@ -87,13 +87,13 @@
 
   /* --- Mein Weg --------------------------------------------------------- */
   #weg{background:var(--bg);}
-  /* Am Desktop ist das Foto genau so hoch wie der Text daneben: es steht in
-     einer schmalen Spalte und fuellt die Hoehe, die der Text vorgibt. */
-  .chapter{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(34px,5vw,64px);align-items:stretch;max-width:980px;margin-inline:auto;}
-  .chapter.flip{grid-template-columns:minmax(0,1fr) 300px;}
+  /* Alle drei Fotos sind gleich gross im Hochformat 3:4 - so wie sie
+     fotografiert sind, also ohne Beschnitt - und kaum hoeher als der Text. */
+  .chapter{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(34px,5vw,64px);align-items:center;max-width:960px;margin-inline:auto;}
+  .chapter.flip{grid-template-columns:minmax(0,1fr) 280px;}
   .chapter + .chapter{margin-top:clamp(64px,9vw,112px);}
   .chapter.flip .ch-media{order:2;}
-  .ch-media{position:relative;border-radius:16px;overflow:hidden;min-height:220px;box-shadow:var(--shadow);background:var(--panel);}
+  .ch-media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;box-shadow:var(--shadow);background:var(--panel);}
   .ch-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;}
   .ch-media .koru{position:absolute;right:16px;bottom:16px;width:46px;height:46px;color:var(--gold);opacity:.8;}
   .ch-media figcaption{position:absolute;left:16px;bottom:16px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);
@@ -102,12 +102,6 @@
   .ch-media.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
     border:1px dashed rgba(216,168,90,.45);background:radial-gradient(80% 70% at 50% 40%,#1d2217 0%,var(--panel) 100%);color:var(--muted);font-size:14px;letter-spacing:.08em;}
   .ch-media.placeholder .koru{position:static;width:64px;height:64px;opacity:.5;}
-  .ch-text{display:flex;flex-direction:column;justify-content:center;}
-  /* Heute hat den kuerzesten Text - das Foto bekommt trotzdem genug Hoehe,
-     damit Michael als ganze Person gut zu sehen ist. */
-  .chapter-heute{grid-template-columns:340px minmax(0,1fr);}
-  .chapter-heute .ch-media{min-height:440px;}
-  .chapter-heute .ch-media img{object-position:center 20%;}
   .ch-text p{color:var(--bone-dim);font-size:17.5px;margin-bottom:16px;}
   .ch-text p:last-child{margin-bottom:0;}
   .ch-text a{color:var(--gold-2);border-bottom:1px solid rgba(216,168,90,.4);transition:border-color .3s;}
@@ -198,11 +192,9 @@
     .hero-bg::after{background:
       linear-gradient(180deg,rgba(12,14,11,.55) 0%,rgba(12,14,11,.05) 22%,rgba(12,14,11,.25) 62%,var(--bg) 100%);}
     .scrollcue{display:none;}
-    .chapter,.chapter.flip,.chapter-heute{grid-template-columns:1fr;}
-    /* min-height zusammen mit aspect-ratio liesse die Kachel in die Breite wachsen */
-    .chapter-heute .ch-media{min-height:0;}
+    .chapter,.chapter.flip{grid-template-columns:1fr;}
     .chapter.flip .ch-media{order:0;}
-    .ch-media{max-width:460px;width:100%;margin-inline:auto;min-height:0;aspect-ratio:4/5;}
+    .ch-media{max-width:400px;width:100%;margin-inline:auto;}
     .voices-grid{grid-template-columns:1fr;}
     .event{grid-template-columns:1fr;}
     .event .media{min-height:0;}
@@ -352,9 +344,10 @@
         </div>
       </div>
 
-      <div class="chapter chapter-heute">
+      <div class="chapter">
         <figure class="ch-media reveal">
           <img src="assets/lp-heute.jpg" width="720" height="934" loading="lazy" alt="Michael steht im Wald, die Hände locker vor dem Körper" />
+          <figcaption>Heute</figcaption>
         </figure>
         <div class="ch-text reveal d1">
           <p>Zurück in Deutschland fand ich meinen Weg in die Naturverbindung, unter anderem durch meine Wildnispädagogik-Ausbildung 2024 und meine Zusammenarbeit mit der <a href="https://wildnisschule-naturgefuehl.de/" target="_blank" rel="noopener">Wildnisschule Naturgefühl</a>.</p>
