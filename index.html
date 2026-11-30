@@ -33,13 +33,12 @@
 <meta name="theme-color" content="#0c0e0b" />
 <script src="assets/site.js" defer></script>
 <style>
-  /* --- Kopfzeile: Name statt Wortmarke --------------------------------- */
-  nav .brand{font-size:21px;gap:12px;}
-  nav .brand .b-txt{display:flex;flex-direction:column;line-height:1.15;}
-  nav .brand .b-sub{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-top:3px;}
+  /* --- Kopfzeile: Name gross neben dem Logo ---------------------------- */
+  nav .brand{font-size:29px;gap:13px;}
+  nav .brand .brand-logo{width:38px;height:38px;}
 
   /* --- Hero ------------------------------------------------------------- */
-  .hero-bg img{object-position:center 35%;transform:scale(1.05);animation:kenburns 26s ease-in-out infinite alternate;}
+  .hero-bg img{object-position:35% 30%;transform:scale(1.05);animation:kenburns 26s ease-in-out infinite alternate;}
   @keyframes kenburns{0%{transform:scale(1.05) translateY(0);}100%{transform:scale(1.16) translateY(-2%);}}
   .hero-bg::after{content:"";position:absolute;inset:0;
     background:
@@ -49,10 +48,24 @@
     transform:translate(-50%,-50%);color:var(--gold);opacity:.07;animation:spin 120s linear infinite,breathe 7s ease-in-out infinite;}
   @keyframes breathe{0%,100%{opacity:.05;}50%{opacity:.1;}}
   .hero-inner{padding:0 0 clamp(60px,11vh,130px);text-shadow:0 2px 22px rgba(0,0,0,.45);}
-  .hero h1{font-size:clamp(44px,8.2vw,104px);font-weight:500;margin:0 0 26px;opacity:0;animation:rise 1.1s ease .3s forwards;}
-  .hero h1 span{display:inline-block;margin-right:.22em;}
+  /* Die Vorzeile steht direkt auf dem Foto: helleres Gold plus dunkler Schein */
+  .hero .eyebrow{color:var(--gold-2);opacity:0;animation:rise 1s ease .15s forwards;
+    text-shadow:0 2px 10px rgba(8,9,7,.95),0 0 24px rgba(8,9,7,.8);}
+  /* Die drei Worte stehen bewusst in einer Zeile */
+  .hero h1{font-size:clamp(25px,6.4vw,84px);font-weight:500;white-space:nowrap;margin:14px 0 26px;opacity:0;animation:rise 1.1s ease .3s forwards;}
   .hero p.lead{font-size:clamp(17px,2.1vw,21px);font-weight:300;color:var(--bone-dim);max-width:52ch;margin-bottom:34px;opacity:0;animation:rise 1.1s ease .55s forwards;}
   .hero-cta{opacity:0;animation:rise 1.1s ease .8s forwards;}
+  /* Michaels Gesicht sitzt im Foto links - am breiten Bildschirm steht der
+     Text deshalb rechts auf dem ruhigen Laub, nie ueber dem Gesicht. */
+  @media(min-width:901px){
+    .hero-bg::after{background:
+      linear-gradient(90deg,rgba(12,14,11,0) 30%,rgba(12,14,11,.5) 62%,rgba(12,14,11,.78) 100%),
+      linear-gradient(180deg,rgba(12,14,11,.5) 0%,rgba(12,14,11,0) 25%,rgba(12,14,11,.2) 70%,rgba(12,14,11,.9) 100%);}
+    .hero-inner{display:flex;flex-direction:column;align-items:flex-start;padding-left:46%;}
+    .hero h1{font-size:min(3.5vw,50px);}
+    .hero p.lead{font-size:clamp(17px,1.5vw,20px);}
+    .hero-koru{left:72%;}
+  }
   .scrollcue{position:absolute;z-index:2;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);}
   .scrollcue .line{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2.4s ease-in-out infinite;transform-origin:top;}
   @keyframes cue{0%,100%{transform:scaleY(.4);opacity:.5;}50%{transform:scaleY(1);opacity:1;}}
@@ -73,7 +86,6 @@
   .pillar h3{font-size:32px;font-weight:500;margin:0 0 10px;}
   .pillar h3::after{content:"";display:block;width:38px;height:1px;background:var(--gold);margin-top:12px;}
   .pillar p{font-size:15.5px;color:var(--bone-dim);}
-  .pillar-brothers img{object-position:center 30%;}
   @media(max-width:1120px) and (min-width:901px){ .pillar{aspect-ratio:3/4.8;} }
 
   /* --- Mein Weg --------------------------------------------------------- */
@@ -164,8 +176,9 @@
   footer .copy a:hover{color:var(--bone-dim);}
 
   @media(max-width:900px){
-    nav .brand{font-size:19px;}
-    nav .brand .b-sub{font-size:10.5px;letter-spacing:.12em;}
+    nav .brand{font-size:24px;}
+    nav .brand .brand-logo{width:32px;height:32px;}
+    .hero .eyebrow{font-size:12px;letter-spacing:.16em;}
     .saeulen-grid{grid-template-columns:1fr;}
     /* Am Handy bestimmt das Foto die Kachel: kein aspect-ratio, keine Maske
        (beides fiel frueher auf aelteren Handy-Browsern aus). */
@@ -179,7 +192,6 @@
     .hero-bg::after{background:
       radial-gradient(120% 90% at 50% 0%,transparent 40%,rgba(12,14,11,.5) 100%),
       linear-gradient(180deg,rgba(12,14,11,.6) 0%,rgba(12,14,11,.18) 22%,rgba(12,14,11,.8) 54%,rgba(12,14,11,.99) 100%);}
-    .hero h1{font-size:clamp(40px,11vw,66px);}
     .hero-koru{opacity:.05;}
     .scrollcue{display:none;}
     .chapter{grid-template-columns:1fr;}
@@ -242,7 +254,7 @@
   <div class="grain"></div>
 
   <nav id="nav">
-    <a href="#top" class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" /><span class="b-txt">Michael Storz<span class="b-sub">Wildnispädagoge &amp; Naturmentor</span></span></a>
+    <a href="#top" class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" />Michael Storz</a>
     <div class="links">
       <a href="#natur">Natürlich · Wild · Verbunden</a>
       <a href="#weg">Mein Weg</a>
@@ -261,10 +273,11 @@
   </div>
 
   <header class="hero" id="top">
-    <div class="hero-bg" id="heroBg"><img src="assets/pillar-verbindung.jpg" srcset="assets/pillar-verbindung-900.jpg 900w, assets/pillar-verbindung.jpg 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" alt="Michael steht mit geschlossenen Augen im Fluss, die Hände auf Herz und Bauch" /></div>
+    <div class="hero-bg" id="heroBg"><img src="assets/lp-hero.jpg" srcset="assets/lp-hero-900.jpg 900w, assets/lp-hero.jpg 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" alt="Michael lächelt, im Hintergrund grünes Laub" /></div>
     <span class="koru hero-koru"></span>
     <div class="wrap hero-inner">
-      <h1><span>Natürlich.</span><span><em>Wild.</em></span><span>Verbunden.</span></h1>
+      <div class="eyebrow">Wildnispädagoge &amp; Naturmentor</div>
+      <h1>Natürlich – Wild – Verbunden</h1>
       <p class="lead">Mein Weg führte mich vom Leben als Projektmanager in die Wildnis. Das war für mich keine Flucht, sondern eine Heimkehr. Heute teile ich, was ich dort gelernt habe, mit Menschen, die wieder spüren wollen, wer sie wirklich sind.</p>
       <div class="hero-cta">
         <a href="#kontakt" class="btn btn-primary">Schreib mir</a>
@@ -277,21 +290,21 @@
     <div class="wrap">
       <div class="saeulen-grid stagger">
         <div class="pillar">
-          <img src="assets/pillar-natur.jpg" srcset="assets/pillar-natur-600.jpg 600w, assets/pillar-natur.jpg 1100w" sizes="(max-width:900px) 92vw, 380px" width="1100" height="733" loading="lazy" alt="Eine Hand mit Koru-Tätowierung liegt auf einem Baumstamm" />
+          <img src="assets/lp-natuerlich.jpg" srcset="assets/lp-natuerlich-600.jpg 600w, assets/lp-natuerlich.jpg 900w" sizes="(max-width:900px) 92vw, 380px" width="900" height="1125" loading="lazy" alt="Eine Hand mit Koru-Tätowierung liegt auf einem Baumstamm" />
           <div class="p-body">
             <h3>Natürlich</h3>
             <p>Der Wald fragt nicht nach deinem Lebenslauf, und der Fluss will nicht, dass du schneller wirst. In der Natur musst du nichts darstellen.</p>
           </div>
         </div>
-        <div class="pillar pillar-brothers">
-          <img src="assets/moment-brothers.jpg" sizes="(max-width:900px) 92vw, 380px" width="1400" height="933" loading="lazy" alt="Michael und Alex greifen sich am Flussufer kraftvoll an den Händen und lachen" />
+        <div class="pillar">
+          <img src="assets/lp-wild.jpg" srcset="assets/lp-wild-600.jpg 600w, assets/lp-wild.jpg 900w" sizes="(max-width:900px) 92vw, 380px" width="900" height="1125" loading="lazy" alt="Michael und Alex stützen sich im Gras auf und lachen sich mit offenem Mund ins Gesicht" />
           <div class="p-body">
             <h3>Wild</h3>
             <p>Wild sein heißt lebendig sein. Es ist der Teil in dir, der Feuer machen will, barfuß laufen möchte und singend im Regen tanzt.</p>
           </div>
         </div>
         <div class="pillar">
-          <img src="assets/kachel-verbunden.jpg" srcset="assets/kachel-verbunden-600.jpg 600w, assets/kachel-verbunden.jpg 900w" sizes="(max-width:900px) 92vw, 380px" width="900" height="1125" loading="lazy" alt="Michael sitzt mit geschlossenen Augen im Schneidersitz auf einer Wiese am Fluss" />
+          <img src="assets/lp-verbunden.jpg" srcset="assets/lp-verbunden-600.jpg 600w, assets/lp-verbunden.jpg 900w" sizes="(max-width:900px) 92vw, 380px" width="900" height="1125" loading="lazy" alt="Michael steht mit geschlossenen Augen im Fluss, die Hände auf Herz und Bauch" />
           <div class="p-body">
             <h3>Verbunden</h3>
             <p>Wir sind nicht getrennt, wir sind Teil von etwas Größerem. Wenn wir das wieder spüren, verändert sich, wie wir mit uns selbst, mit anderen und mit der Erde umgehen.</p>
@@ -310,7 +323,7 @@
 
       <div class="chapter">
         <figure class="ch-media reveal">
-          <img src="assets/weg-damals.jpg" width="640" height="800" loading="lazy" alt="Michael 2018 im Anzug mit Krawatte, Bewerbungsfoto vor grauem Hintergrund" />
+          <img src="assets/lp-damals.jpg" width="640" height="853" loading="lazy" alt="Michael 2018 im Anzug mit Krawatte, Bewerbungsfoto vor grauem Hintergrund" />
           <figcaption>Projektmanager · 2018</figcaption>
         </figure>
         <div class="reveal d1">
@@ -330,9 +343,9 @@
       </figure>
 
       <div class="chapter flip">
-        <figure class="ch-media placeholder reveal">
-          <span class="koru"></span>
-          <span>Foto folgt<br />Neuseeland · 2023</span>
+        <figure class="ch-media reveal">
+          <img src="assets/lp-neuseeland.jpg" width="720" height="960" loading="lazy" alt="Michael sitzt lächelnd auf einem Felsen, hinter ihm Berge unter blauem Himmel" />
+          <figcaption>Neuseeland · 2023</figcaption>
         </figure>
         <div class="reveal d1">
           <div class="ch-head"><span class="eyebrow">2020 – 2024</span><h3>Der Aufbruch</h3></div>
@@ -345,7 +358,7 @@
 
       <div class="chapter">
         <figure class="ch-media reveal">
-          <img src="assets/moment-bodywork.jpg" width="1400" height="935" loading="lazy" alt="Michael kniet in einem offenen Zelt neben einem Menschen, der auf einer Matte liegt, und legt ihm die Hände auf" style="object-position:40% center" />
+          <img src="assets/lp-heute.jpg" width="720" height="934" loading="lazy" alt="Michael steht im Wald, die Hände locker vor dem Körper" />
         </figure>
         <div class="reveal d1">
           <div class="ch-head"><span class="eyebrow">seit 2024</span><h3>Heute</h3></div>
@@ -387,7 +400,7 @@
         <h2>Komm mit <em>raus</em></h2>
       </div>
       <a class="event reveal" href="https://alexandra-kaschny.com/rhythmofyournature" target="_blank" rel="noopener">
-        <div class="media"><img src="assets/moment-meditation.jpg" width="1400" height="933" loading="lazy" alt="Menschen sitzen im Kreis auf einer Wiese am Fluss und meditieren" /></div>
+        <div class="media"><img src="assets/lp-rhythm.jpg" width="1100" height="734" loading="lazy" alt="Eine Hand hält eine große Rahmentrommel über den Waldboden" /></div>
         <div class="e-body">
           <div class="e-when">28.–30. Mai 2027 · Seminarhaus Sulzbrunn</div>
           <h3>Rhythm of Your Nature</h3>
