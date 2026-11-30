@@ -102,9 +102,12 @@
   .ch-media.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
     border:1px dashed rgba(216,168,90,.45);background:radial-gradient(80% 70% at 50% 40%,#1d2217 0%,var(--panel) 100%);color:var(--muted);font-size:14px;letter-spacing:.08em;}
   .ch-media.placeholder .koru{position:static;width:64px;height:64px;opacity:.5;}
-  .ch-head{margin-bottom:22px;}
-  .ch-head .eyebrow{display:block;margin-bottom:10px;}
-  .ch-head h3{font-size:clamp(32px,4.4vw,50px);font-weight:500;}
+  .ch-text{display:flex;flex-direction:column;justify-content:center;}
+  /* Heute hat den kuerzesten Text - das Foto bekommt trotzdem genug Hoehe,
+     damit Michael als ganze Person gut zu sehen ist. */
+  .chapter-heute{grid-template-columns:340px minmax(0,1fr);}
+  .chapter-heute .ch-media{min-height:440px;}
+  .chapter-heute .ch-media img{object-position:center 20%;}
   .ch-text p{color:var(--bone-dim);font-size:17.5px;margin-bottom:16px;}
   .ch-text p:last-child{margin-bottom:0;}
   .ch-text a{color:var(--gold-2);border-bottom:1px solid rgba(216,168,90,.4);transition:border-color .3s;}
@@ -195,7 +198,9 @@
     .hero-bg::after{background:
       linear-gradient(180deg,rgba(12,14,11,.55) 0%,rgba(12,14,11,.05) 22%,rgba(12,14,11,.25) 62%,var(--bg) 100%);}
     .scrollcue{display:none;}
-    .chapter,.chapter.flip{grid-template-columns:1fr;}
+    .chapter,.chapter.flip,.chapter-heute{grid-template-columns:1fr;}
+    /* min-height zusammen mit aspect-ratio liesse die Kachel in die Breite wachsen */
+    .chapter-heute .ch-media{min-height:0;}
     .chapter.flip .ch-media{order:0;}
     .ch-media{max-width:460px;width:100%;margin-inline:auto;min-height:0;aspect-ratio:4/5;}
     .voices-grid{grid-template-columns:1fr;}
@@ -323,14 +328,11 @@
           <img src="assets/lp-damals.jpg" width="640" height="853" loading="lazy" alt="Michael 2018 im Anzug mit Krawatte, Bewerbungsfoto vor grauem Hintergrund" />
           <figcaption>Projektmanager · 2018</figcaption>
         </figure>
-        <div class="reveal d1">
-          <div class="ch-head"><h3>Damals</h3></div>
-          <div class="ch-text">
-            <p>Geboren und aufgewachsen bin ich im ländlichen Süddeutschland. Meine Kindheit war wundervoll: viel Zeit draußen, in den Wäldern meiner Heimat.</p>
-            <p>Schon früh spürte ich aber, dass ich mich oft verstellte, um anderen zu gefallen. Ich wollte dazugehören, und ich selbst zu sein fiel mir lange schwer.</p>
-            <p>Nach einer rebellischen Jugend standen mir alle Türen offen. Ich studierte Projektmanagement und machte Karriere in der Konzernwelt.</p>
-            <p>2019 hatte ich scheinbar alles erreicht: einen sicheren Job, eine stabile Beziehung, eine eigene Wohnung und klare Perspektiven. Und doch merkte ich, wie unglücklich ich tief in mir war.</p>
-          </div>
+        <div class="ch-text reveal d1">
+          <p>Geboren und aufgewachsen bin ich im ländlichen Süddeutschland. Meine Kindheit war wundervoll: viel Zeit draußen, in den Wäldern meiner Heimat.</p>
+          <p>Schon früh spürte ich aber, dass ich mich oft verstellte, um anderen zu gefallen. Ich wollte dazugehören, und ich selbst zu sein fiel mir lange schwer.</p>
+          <p>Nach einer rebellischen Jugend standen mir alle Türen offen. Ich studierte Projektmanagement und machte Karriere in der Konzernwelt.</p>
+          <p>2019 hatte ich scheinbar alles erreicht: einen sicheren Job, eine stabile Beziehung, eine eigene Wohnung und klare Perspektiven. Und doch merkte ich, wie unglücklich ich tief in mir war.</p>
         </div>
       </div>
 
@@ -344,24 +346,19 @@
           <img src="assets/lp-neuseeland.jpg" width="720" height="960" loading="lazy" alt="Michael sitzt lächelnd auf einem Felsen, hinter ihm Berge unter blauem Himmel" />
           <figcaption>Neuseeland · 2023</figcaption>
         </figure>
-        <div class="reveal d1">
-          <div class="ch-head"><h3>Der Aufbruch</h3></div>
-          <div class="ch-text">
-            <p>2020 tauschte ich Sicherheit gegen Freiheit. Ich kündigte meinen Job und verkaufte den Großteil meines Besitzes. Es folgten vier intensive Jahre auf Reisen, durch über zwölf Länder und zu mir selbst. Endlich hatte ich Zeit zu spüren und herauszufinden, wer ich wirklich bin und wie ich leben möchte.</p>
-            <p>Am meisten geprägt hat mich die Zeit bei den Māori in Neuseeland. Dort erlebte ich, wie Naturspiritualität gelebt wird und wie es sich anfühlt, tief mit der Erde verbunden zu sein. Es war wie ein Rückerinnern an meine eigenen Wurzeln, und mir wurde klar, dass mein Weg mich wieder nach Hause führt.</p>
-          </div>
+        <div class="ch-text reveal d1">
+          <p>2020 tauschte ich Sicherheit gegen Freiheit. Ich kündigte meinen Job und verkaufte den Großteil meines Besitzes. Es folgten vier intensive Jahre auf Reisen, durch über zwölf Länder und zu mir selbst. Endlich hatte ich Zeit zu spüren und herauszufinden, wer ich wirklich bin und wie ich leben möchte.</p>
+          <p>Am meisten geprägt hat mich die Zeit bei den Māori in Neuseeland. Dort erlebte ich, wie Naturspiritualität gelebt wird und wie es sich anfühlt, tief mit der Erde verbunden zu sein. Es war wie ein Rückerinnern an meine eigenen Wurzeln, und mir wurde klar, dass mein Weg mich wieder nach Hause führt.</p>
         </div>
       </div>
 
-      <div class="chapter">
+      <div class="chapter chapter-heute">
         <figure class="ch-media reveal">
           <img src="assets/lp-heute.jpg" width="720" height="934" loading="lazy" alt="Michael steht im Wald, die Hände locker vor dem Körper" />
         </figure>
-        <div class="reveal d1">
-          <div class="ch-head"><h3>Heute</h3></div>
-          <div class="ch-text">
-            <p>Zurück in Deutschland fand ich meinen Weg in die Naturverbindung, unter anderem durch meine Wildnispädagogik-Ausbildung 2024 und meine Zusammenarbeit mit der <a href="https://wildnisschule-naturgefuehl.de/" target="_blank" rel="noopener">Wildnisschule Naturgefühl</a>. Heute habe ich das Privileg, diese Verbindung zu leben und meine Erfahrung an andere weiterzugeben. Zum ersten Mal habe ich das Gefühl, wirklich angekommen zu sein.</p>
-          </div>
+        <div class="ch-text reveal d1">
+          <p>Zurück in Deutschland fand ich meinen Weg in die Naturverbindung, unter anderem durch meine Wildnispädagogik-Ausbildung 2024 und meine Zusammenarbeit mit der <a href="https://wildnisschule-naturgefuehl.de/" target="_blank" rel="noopener">Wildnisschule Naturgefühl</a>.</p>
+          <p>Heute habe ich das Privileg, diese Verbindung zu leben und meine Erfahrung an andere weiterzugeben. Zum ersten Mal habe ich das Gefühl, wirklich angekommen zu sein.</p>
         </div>
       </div>
 
