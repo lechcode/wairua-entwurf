@@ -87,11 +87,14 @@
 
   /* --- Mein Weg --------------------------------------------------------- */
   #weg{background:var(--bg);}
-  .chapter{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(34px,5vw,76px);align-items:center;max-width:1060px;margin-inline:auto;}
+  /* Am Desktop ist das Foto genau so hoch wie der Text daneben: es steht in
+     einer schmalen Spalte und fuellt die Hoehe, die der Text vorgibt. */
+  .chapter{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(34px,5vw,64px);align-items:stretch;max-width:980px;margin-inline:auto;}
+  .chapter.flip{grid-template-columns:minmax(0,1fr) 300px;}
   .chapter + .chapter{margin-top:clamp(64px,9vw,112px);}
   .chapter.flip .ch-media{order:2;}
-  .ch-media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow);background:var(--panel);}
-  .ch-media img{width:100%;height:100%;object-fit:cover;}
+  .ch-media{position:relative;border-radius:16px;overflow:hidden;min-height:220px;box-shadow:var(--shadow);background:var(--panel);}
+  .ch-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;}
   .ch-media .koru{position:absolute;right:16px;bottom:16px;width:46px;height:46px;color:var(--gold);opacity:.8;}
   .ch-media figcaption{position:absolute;left:16px;bottom:16px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);
     background:rgba(10,12,9,.6);padding:6px 12px;border-radius:999px;}
@@ -192,9 +195,9 @@
     .hero-bg::after{background:
       linear-gradient(180deg,rgba(12,14,11,.55) 0%,rgba(12,14,11,.05) 22%,rgba(12,14,11,.25) 62%,var(--bg) 100%);}
     .scrollcue{display:none;}
-    .chapter{grid-template-columns:1fr;}
+    .chapter,.chapter.flip{grid-template-columns:1fr;}
     .chapter.flip .ch-media{order:0;}
-    .ch-media{max-width:460px;width:100%;margin-inline:auto;}
+    .ch-media{max-width:460px;width:100%;margin-inline:auto;min-height:0;aspect-ratio:4/5;}
     .voices-grid{grid-template-columns:1fr;}
     .event{grid-template-columns:1fr;}
     .event .media{min-height:0;}
@@ -254,19 +257,17 @@
   <nav id="nav">
     <a href="#top" class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" /><span class="b-txt">Michael Storz<span class="b-sub">Wildnispädagoge &amp; Naturmentor</span></span></a>
     <div class="links">
-      <a href="#natur">Natürlich · Wild · Verbunden</a>
+      <a href="#aktuelles">Aktuelles</a>
       <a href="#weg">Mein Weg</a>
       <a href="#stimmen">Stimmen</a>
-      <a href="#aktuelles">Aktuelles</a>
       <a href="#kontakt" class="cta">Schreib mir</a>
     </div>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </nav>
   <div class="mobile-menu" id="mobileMenu" inert>
-    <a href="#natur">Natürlich · Wild · Verbunden</a>
+    <a href="#aktuelles">Aktuelles</a>
     <a href="#weg">Mein Weg</a>
     <a href="#stimmen">Stimmen</a>
-    <a href="#aktuelles">Aktuelles</a>
     <a href="#kontakt">Schreib mir</a>
   </div>
 
@@ -323,7 +324,7 @@
           <figcaption>Projektmanager · 2018</figcaption>
         </figure>
         <div class="reveal d1">
-          <div class="ch-head"><span class="eyebrow">bis 2019</span><h3>Damals</h3></div>
+          <div class="ch-head"><h3>Damals</h3></div>
           <div class="ch-text">
             <p>Geboren und aufgewachsen bin ich im ländlichen Süddeutschland. Meine Kindheit war wundervoll: viel Zeit draußen, in den Wäldern meiner Heimat.</p>
             <p>Schon früh spürte ich aber, dass ich mich oft verstellte, um anderen zu gefallen. Ich wollte dazugehören, und ich selbst zu sein fiel mir lange schwer.</p>
@@ -344,7 +345,7 @@
           <figcaption>Neuseeland · 2023</figcaption>
         </figure>
         <div class="reveal d1">
-          <div class="ch-head"><span class="eyebrow">2020 – 2024</span><h3>Der Aufbruch</h3></div>
+          <div class="ch-head"><h3>Der Aufbruch</h3></div>
           <div class="ch-text">
             <p>2020 tauschte ich Sicherheit gegen Freiheit. Ich kündigte meinen Job und verkaufte den Großteil meines Besitzes. Es folgten vier intensive Jahre auf Reisen, durch über zwölf Länder und zu mir selbst. Endlich hatte ich Zeit zu spüren und herauszufinden, wer ich wirklich bin und wie ich leben möchte.</p>
             <p>Am meisten geprägt hat mich die Zeit bei den Māori in Neuseeland. Dort erlebte ich, wie Naturspiritualität gelebt wird und wie es sich anfühlt, tief mit der Erde verbunden zu sein. Es war wie ein Rückerinnern an meine eigenen Wurzeln, und mir wurde klar, dass mein Weg mich wieder nach Hause führt.</p>
@@ -357,7 +358,7 @@
           <img src="assets/lp-heute.jpg" width="720" height="934" loading="lazy" alt="Michael steht im Wald, die Hände locker vor dem Körper" />
         </figure>
         <div class="reveal d1">
-          <div class="ch-head"><span class="eyebrow">seit 2024</span><h3>Heute</h3></div>
+          <div class="ch-head"><h3>Heute</h3></div>
           <div class="ch-text">
             <p>Zurück in Deutschland fand ich 2024 zur Wildnispädagogik, unter anderem durch meine Zusammenarbeit mit der <a href="https://wildnisschule-naturgefuehl.de/" target="_blank" rel="noopener">Wildnisschule Naturgefühl</a>. Heute habe ich das Privileg, Naturverbindung zu leben und meine Erfahrung an andere weiterzugeben. Zum ersten Mal habe ich das Gefühl, wirklich angekommen zu sein.</p>
           </div>
@@ -426,10 +427,9 @@
       </div>
       <div>
         <h4>Auf dieser Seite</h4>
-        <a class="fl" href="#natur">Natürlich · Wild · Verbunden</a>
+        <a class="fl" href="#aktuelles">Aktuelles</a>
         <a class="fl" href="#weg">Mein Weg</a>
         <a class="fl" href="#stimmen">Stimmen</a>
-        <a class="fl" href="#aktuelles">Aktuelles</a>
       </div>
       <div>
         <h4>Kontakt</h4>
