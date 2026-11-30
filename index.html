@@ -2,7 +2,7 @@
 <!--
   wairua-spirit.de – Landingpage (Entwurf seit 30.11.2026, Branch entwurf-landingpage)
   Eine Seite ohne Unterseiten: Hero · Natürlich/Wild/Verbunden · Mein Weg · Stimmen ·
-  Aktuelles & Zusammenarbeit · Lass uns sprechen. Retreat und Einzelbegleitung sind
+  Aktuelles · Zusammenarbeit (Lass uns sprechen). Retreat und Einzelbegleitung sind
   bewusst nicht mehr verlinkt (on hold).
 -->
 <html lang="de">
@@ -138,7 +138,7 @@
   .voice .who img{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 7px 18px -9px rgba(0,0,0,.6);}
   .voice .who b{display:block;color:#7a5116;font-weight:700;font-size:15px;}
 
-  /* --- Aktuelles & Zusammenarbeit --------------------------------------- */
+  /* --- Aktuelles -------------------------------------------------------- */
   #aktuelles{background:var(--bg);}
   .event{display:grid;grid-template-columns:1fr 1.1fr;max-width:1000px;margin-inline:auto;background:var(--panel);
     border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .4s ease;}
@@ -151,11 +151,11 @@
   .event h3{font-size:clamp(28px,3.4vw,38px);font-weight:500;margin:10px 0 16px;}
   .event p{color:var(--bone-dim);font-size:17px;margin-bottom:26px;}
 
-  /* --- Lass uns sprechen ------------------------------------------------ */
+  /* --- Zusammenarbeit: Lass uns sprechen ------------------------------- */
   .contact{position:relative;text-align:center;overflow:hidden;background:var(--bg2);}
   .contact .koru-wm{position:absolute;top:50%;left:50%;width:min(80vw,640px);height:min(80vw,640px);transform:translate(-50%,-50%);color:var(--gold);opacity:.06;animation:spin 140s linear infinite;}
   .contact .inner{position:relative;z-index:2;max-width:700px;margin-inline:auto;}
-  .contact h2{font-size:clamp(31px,5.4vw,60px);font-weight:500;margin:0 0 22px;}
+  .contact h2{font-size:clamp(31px,5.4vw,60px);font-weight:500;margin:16px 0 22px;}
   .contact p{color:var(--bone-dim);font-size:18.5px;font-weight:300;margin-bottom:34px;}
 
   /* --- Footer ----------------------------------------------------------- */
@@ -257,7 +257,8 @@
       <a href="#aktuelles">Aktuelles</a>
       <a href="#weg">Mein Weg</a>
       <a href="#stimmen">Stimmen</a>
-      <a href="#kontakt" class="cta">Schreib mir</a>
+      <a href="#zusammenarbeit">Zusammenarbeit</a>
+      <a href="#zusammenarbeit" class="cta">Schreib mir</a>
     </div>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </nav>
@@ -265,7 +266,8 @@
     <a href="#aktuelles">Aktuelles</a>
     <a href="#weg">Mein Weg</a>
     <a href="#stimmen">Stimmen</a>
-    <a href="#kontakt">Schreib mir</a>
+    <a href="#zusammenarbeit">Zusammenarbeit</a>
+    <a href="#zusammenarbeit">Schreib mir</a>
   </div>
 
   <header class="hero" id="top">
@@ -274,7 +276,7 @@
       <h1>Natürlich – Wild – Verbunden</h1>
       <p class="lead">Mein Weg führte mich vom Leben als Projektmanager zurück zur Natur. Was von außen wie ein Ausstieg aussah, war für mich eine Rückkehr zu mir selbst. Heute teile ich, was ich gelernt &amp; erfahren habe, mit Menschen, die wieder spüren wollen, wer sie wirklich sind.</p>
       <div class="hero-cta">
-        <a href="#kontakt" class="btn btn-primary">Schreib mir</a>
+        <a href="#zusammenarbeit" class="btn btn-primary">Schreib mir</a>
       </div>
     </div>
     <div class="scrollcue"><span>scrollen</span><span class="line"></span></div>
@@ -383,7 +385,7 @@
   <section id="aktuelles">
     <div class="wrap">
       <div class="sec-head center reveal">
-        <div class="eyebrow">Aktuelles &amp; Zusammenarbeit</div>
+        <div class="eyebrow">Aktuelles</div>
         <h2>Komm mit <em>raus</em></h2>
       </div>
       <a class="event reveal" href="https://alexandra-kaschny.com/rhythmofyournature" target="_blank" rel="noopener">
@@ -398,10 +400,11 @@
     </div>
   </section>
 
-  <section class="contact glut" id="kontakt">
+  <section class="contact glut" id="zusammenarbeit">
     <span class="koru koru-wm"></span>
     <div class="wrap inner">
-      <h2 class="reveal">Lass uns <em>sprechen</em></h2>
+      <div class="eyebrow reveal">Zusammenarbeit</div>
+      <h2 class="reveal d1">Lass uns <em>sprechen</em></h2>
       <p class="reveal d1">Du wünschst dir eine Begleitung? Du stellst gerade etwas Eigenes auf die Beine, bei dem wir zusammenwirken können? Oder du spürst einfach, dass wir etwas miteinander teilen? Dann schreib mir, und wir schauen gemeinsam, was entstehen will.</p>
       <div class="reveal d2">
         <a href="https://wa.me/491602302132" class="btn btn-primary" target="_blank" rel="noopener">Schreib mir auf WhatsApp</a>
@@ -420,6 +423,7 @@
         <a class="fl" href="#aktuelles">Aktuelles</a>
         <a class="fl" href="#weg">Mein Weg</a>
         <a class="fl" href="#stimmen">Stimmen</a>
+        <a class="fl" href="#zusammenarbeit">Zusammenarbeit</a>
       </div>
       <div>
         <h4>Kontakt</h4>
