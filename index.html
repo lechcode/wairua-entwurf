@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <!--
-  REDESIGN-VORSCHAU für wairua-spirit.de (Michael / wairua.spirit)
-  Single-File HTML. Bilder liegen in ./assets/ (Originale von der bestehenden Seite gezogen).
-  Dunkel, cinematisch, "atmende" Animationen · Koru-Spirale als Markenmotiv.
-  Hinweis: Entwurf/Vorschau zum Umzug auf die eigene Domain.
+  wairua-spirit.de – Landingpage (Entwurf seit 30.11.2026, Branch entwurf-landingpage)
+  Eine Seite ohne Unterseiten: Hero · Natürlich/Wild/Verbunden · Mein Weg · Stimmen ·
+  Aktuelles & Zusammenarbeit · Lass uns sprechen. Retreat und Einzelbegleitung sind
+  bewusst nicht mehr verlinkt (on hold).
 -->
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script>document.documentElement.classList.add("js");</script>
-<title>Naturverbindung in Landsberg am Lech | Wairua.Spirit</title>
-<meta name="description" content="Naturverbindung, neue Männlichkeit und Retreats mit Michael Storz, Wildnispädagoge in Landsberg am Lech – zurück zu deiner wahren Natur." />
+<title>Michael Storz · Wildnispädagoge &amp; Naturmentor in Landsberg am Lech</title>
+<meta name="description" content="Michael Storz, Wildnispädagoge und Naturmentor in Landsberg am Lech: vom Projektmanager in die Wildnis – und heute draußen mit Menschen, die wieder spüren wollen, wer sie wirklich sind." />
 <link rel="canonical" href="https://wairua-spirit.de/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Naturverbindung in Landsberg am Lech | Wairua.Spirit" />
-<meta property="og:description" content="Naturverbindung, neue Männlichkeit und Retreats mit Michael Storz, Wildnispädagoge in Landsberg am Lech – zurück zu deiner wahren Natur." />
+<meta property="og:title" content="Michael Storz · Wildnispädagoge &amp; Naturmentor" />
+<meta property="og:description" content="Natürlich. Wild. Verbunden. Vom Projektmanager in die Wildnis – und heute draußen mit Menschen, die wieder spüren wollen, wer sie wirklich sind." />
 <meta property="og:image" content="https://wairua-spirit.de/assets/og-start.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -33,90 +33,83 @@
 <meta name="theme-color" content="#0c0e0b" />
 <script src="assets/site.js" defer></script>
 <style>
+  /* --- Kopfzeile: Name statt Wortmarke --------------------------------- */
+  nav .brand{font-size:21px;gap:12px;}
+  nav .brand .b-txt{display:flex;flex-direction:column;line-height:1.15;}
+  nav .brand .b-sub{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-top:3px;}
+
   /* --- Hero ------------------------------------------------------------- */
   .hero-bg img{object-position:center 35%;transform:scale(1.05);animation:kenburns 26s ease-in-out infinite alternate;}
   @keyframes kenburns{0%{transform:scale(1.05) translateY(0);}100%{transform:scale(1.16) translateY(-2%);}}
-  /* Overlay im Textbereich bewusst kraeftig - der Lead-Text stand vorher
-     ueber hellen Bildstellen bei nur 4,2:1 */
   .hero-bg::after{content:"";position:absolute;inset:0;
     background:
       radial-gradient(120% 90% at 50% 0%,transparent 40%,rgba(12,14,11,.5) 100%),
-      linear-gradient(180deg,rgba(12,14,11,.55) 0%,rgba(12,14,11,.08) 28%,rgba(12,14,11,.64) 62%,rgba(12,14,11,.98) 100%);}
+      linear-gradient(180deg,rgba(12,14,11,.55) 0%,rgba(12,14,11,.08) 28%,rgba(12,14,11,.66) 60%,rgba(12,14,11,.98) 100%);}
   .hero-koru{position:absolute;z-index:1;top:46%;left:50%;width:min(78vw,720px);height:min(78vw,720px);
     transform:translate(-50%,-50%);color:var(--gold);opacity:.07;animation:spin 120s linear infinite,breathe 7s ease-in-out infinite;}
   @keyframes breathe{0%,100%{opacity:.05;}50%{opacity:.1;}}
   .hero-inner{padding:0 0 clamp(60px,11vh,130px);text-shadow:0 2px 22px rgba(0,0,0,.45);}
-  /* Die Vorzeile steht direkt auf dem Foto - helleres Gold plus weicher
-     dunkler Schein, damit sie auf jedem Bildausschnitt traegt. */
-  .hero .eyebrow{color:var(--gold-2);opacity:0;animation:rise 1s ease .2s forwards;
-    text-shadow:0 2px 10px rgba(8,9,7,.95),0 0 24px rgba(8,9,7,.8);}
-  .hero h1{font-size:clamp(44px,8.2vw,104px);font-weight:500;margin:18px 0 24px;max-width:14ch;opacity:0;animation:rise 1.1s ease .4s forwards;}
-  .hero p.lead{font-size:clamp(17px,2.1vw,21px);font-weight:300;color:var(--bone-dim);max-width:46ch;margin-bottom:34px;opacity:0;animation:rise 1.1s ease .6s forwards;}
+  .hero h1{font-size:clamp(44px,8.2vw,104px);font-weight:500;margin:0 0 26px;opacity:0;animation:rise 1.1s ease .3s forwards;}
+  .hero h1 span{display:inline-block;margin-right:.22em;}
+  .hero p.lead{font-size:clamp(17px,2.1vw,21px);font-weight:300;color:var(--bone-dim);max-width:52ch;margin-bottom:34px;opacity:0;animation:rise 1.1s ease .55s forwards;}
   .hero-cta{opacity:0;animation:rise 1.1s ease .8s forwards;}
   .scrollcue{position:absolute;z-index:2;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);}
   .scrollcue .line{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2.4s ease-in-out infinite;transform-origin:top;}
   @keyframes cue{0%,100%{transform:scaleY(.4);opacity:.5;}50%{transform:scaleY(1);opacity:1;}}
 
-  /* Hintergruende wechseln sich abschnittsweise ab: bg2 / bg / bg2 ... */
-  #ueber{background:var(--bg2);}
-  .sec-head{max-width:660px;margin-bottom:clamp(36px,6vw,60px);}
+  .sec-head{max-width:680px;margin-bottom:clamp(36px,6vw,60px);}
   .sec-head.center{margin-inline:auto;text-align:center;}
   .sec-head h2{font-size:clamp(31px,5vw,56px);font-weight:500;margin:16px 0 18px;}
 
-  /* wairua intro */
-  .intro{background:var(--bg2);text-align:center;overflow:hidden;}
-  .intro .koru-wm{position:absolute;top:50%;left:50%;width:min(90vw,820px);height:min(90vw,820px);transform:translate(-50%,-50%);color:var(--moss);opacity:.05;}
-  .intro .inner{position:relative;z-index:2;max-width:760px;margin-inline:auto;}
-  .intro .big{font-family:var(--serif);font-size:clamp(26px,4.2vw,46px);font-weight:500;line-height:1.2;margin:22px 0 28px;}
-  .intro .big em{color:var(--gold-2);font-weight:400;}
-  .intro p{color:var(--bone-dim);font-size:clamp(17px,1.9vw,20px);max-width:60ch;margin-inline:auto;}
-  .intro p + p{margin-top:22px;}
-
-  /* säulen */
+  /* --- Natürlich · Wild · Verbunden ------------------------------------- */
+  #natur{background:var(--bg2);}
   .saeulen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
   .pillar{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4.1;display:flex;align-items:flex-end;box-shadow:var(--shadow);}
   .pillar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);}
-  /* Der Verlauf traegt den Text: oben bleibt das Foto offen, ab der Mitte
-     wird es dunkel genug, dass auch ueber belebten Fotos alles lesbar ist. */
-  .pillar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,.12) 0%,rgba(10,12,9,.18) 38%,rgba(10,12,9,.70) 64%,rgba(10,12,9,.95) 100%);}
+  .pillar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,.1) 0%,rgba(10,12,9,.16) 40%,rgba(10,12,9,.7) 66%,rgba(10,12,9,.95) 100%);}
   .pillar:hover img{transform:scale(1.07);}
-  /* Eigener Verlauf direkt hinter dem Text - so liegt die Schrift auch auf
-     den belebten Fotos (Gruppe vor dem Tipi) immer auf ruhigem Grund. */
   .pillar .p-body{position:relative;z-index:2;padding:34px 28px 30px;
     background:linear-gradient(180deg,rgba(9,11,8,0) 0%,rgba(9,11,8,.74) 26%,rgba(9,11,8,.9) 62%,rgba(9,11,8,.94) 100%);}
-  .pillar h3{font-size:28px;font-weight:500;margin:6px 0 10px;}
-  .pillar h3 span{display:block;font-size:13px;font-family:var(--sans);letter-spacing:.06em;color:var(--gold);font-weight:400;text-transform:uppercase;margin-top:6px;}
+  .pillar h3{font-size:32px;font-weight:500;margin:0 0 10px;}
+  .pillar h3::after{content:"";display:block;width:38px;height:1px;background:var(--gold);margin-top:12px;}
   .pillar p{font-size:15.5px;color:var(--bone-dim);}
-  /* Zwischen 901 und 1120 px sind die drei Spalten schmal, der Text wird
-     hoch und stuende sonst mitten im belebten Teil des Fotos. Deshalb
-     bekommen die Kacheln dort mehr Hoehe - der Text bleibt im dunklen Fuss. */
-  @media(max-width:1120px) and (min-width:901px){
-    .pillar{aspect-ratio:3/4.8;}
-  }
+  .pillar-brothers img{object-position:center 30%;}
+  @media(max-width:1120px) and (min-width:901px){ .pillar{aspect-ratio:3/4.8;} }
 
-  /* über michael */
-  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,5vw,72px);align-items:center;}
-  .about-visual{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow);}
-  .about-visual img{width:100%;height:100%;object-fit:cover;}
-  .about-visual .koru{position:absolute;right:18px;bottom:18px;width:54px;height:54px;color:var(--gold);opacity:.85;}
-  .about h2{font-size:clamp(30px,4.3vw,52px);font-weight:500;margin:16px 0 22px;}
-  .about h2 em{color:var(--gold-2);}
-  .about p{color:var(--bone-dim);margin-bottom:16px;font-size:17.5px;}
-  .about-head{text-align:center;max-width:900px;margin:0 auto clamp(44px,6vw,68px);}
-  /* Zwischenueberschrift sieht aus wie ein Eyebrow, ist aber eine echte h2 */
-  h2.eyebrow{font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.7;
-    letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0;}
-  /* Fremdzitat: als blockquote ausgezeichnet, Optik unveraendert */
-  .about-head .ueber-quote{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;
-    font-style:italic;font-size:clamp(24px,3.3vw,40px);line-height:1.3;margin:14px 0 12px;}
-  .about-head .ueber-quote em{color:var(--gold-2);}
-  .about-head .ueber-quote-src{color:var(--gold-2);font-family:var(--sans);font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0;}
-  .tags span{font-size:13.5px;letter-spacing:.03em;color:var(--bone-dim);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap;}
-  .about-video{margin-top:clamp(36px,5vw,60px);max-width:600px;margin-inline:auto;text-align:center;}
+  /* --- Mein Weg --------------------------------------------------------- */
+  #weg{background:var(--bg);}
+  .chapter{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(34px,5vw,76px);align-items:center;max-width:1060px;margin-inline:auto;}
+  .chapter + .chapter{margin-top:clamp(64px,9vw,112px);}
+  .chapter.flip .ch-media{order:2;}
+  .ch-media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow);background:var(--panel);}
+  .ch-media img{width:100%;height:100%;object-fit:cover;}
+  .ch-media .koru{position:absolute;right:16px;bottom:16px;width:46px;height:46px;color:var(--gold);opacity:.8;}
+  .ch-media figcaption{position:absolute;left:16px;bottom:16px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);
+    background:rgba(10,12,9,.6);padding:6px 12px;border-radius:999px;}
+  /* Platzhalter, bis das Foto da ist */
+  .ch-media.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+    border:1px dashed rgba(216,168,90,.45);background:radial-gradient(80% 70% at 50% 40%,#1d2217 0%,var(--panel) 100%);color:var(--muted);font-size:14px;letter-spacing:.08em;}
+  .ch-media.placeholder .koru{position:static;width:64px;height:64px;opacity:.5;}
+  .ch-head{margin-bottom:22px;}
+  .ch-head .eyebrow{display:block;margin-bottom:10px;}
+  .ch-head h3{font-size:clamp(32px,4.4vw,50px);font-weight:500;}
+  .ch-text p{color:var(--bone-dim);font-size:17.5px;margin-bottom:16px;}
+  .ch-text p:last-child{margin-bottom:0;}
+  .ch-text a{color:var(--gold-2);border-bottom:1px solid rgba(216,168,90,.4);transition:border-color .3s;}
+  .ch-text a:hover{border-color:var(--gold-2);}
+
+  /* Campbell-Zitat zwischen Damals und Aufbruch */
+  .weg-quote{position:relative;text-align:center;max-width:860px;margin:clamp(70px,10vw,120px) auto;}
+  .weg-quote::before,.weg-quote::after{content:"";display:block;width:60px;height:1px;background:var(--gold);margin:0 auto;opacity:.7;}
+  .weg-quote blockquote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,3.3vw,40px);line-height:1.3;margin:30px 0 14px;}
+  .weg-quote figcaption{color:var(--gold-2);font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:30px;}
+
+  /* Video */
+  .about-video{margin:clamp(64px,9vw,104px) auto 0;max-width:640px;text-align:center;}
+  .about-video .video-cap{margin:0 0 16px;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.4vw,25px);color:var(--gold-2);line-height:1.32;}
   .video-facade{position:relative;cursor:pointer;border-radius:16px;overflow:hidden;aspect-ratio:16/9;box-shadow:var(--shadow);background:var(--panel);}
-  .video-facade img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .4s;}
-  .video-facade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,.12),rgba(10,12,9,.5));transition:opacity .4s;}
+  .video-facade img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);}
+  .video-facade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,.12),rgba(10,12,9,.5));}
   .video-facade:hover img{transform:scale(1.04);}
   .video-facade .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(216,168,90,.93);z-index:2;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);transition:transform .3s,background .3s;}
   .video-facade .play::before{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #1a140a;}
@@ -124,84 +117,43 @@
   .video-facade.playing{cursor:default;}
   .video-facade.playing::after,.video-facade.playing .play{display:none;}
   .video-facade iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-  .about-video .video-cap{margin:0 0 16px;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.4vw,25px);color:var(--gold-2);line-height:1.32;}
 
-  /* angebote */
-  .offers{background:var(--bg);}
-  /* Zwei Kacheln seit 12.09.2026 (Rituale raus) - begrenzt und mittig, sonst werden sie zu Riesen */
-  .offers-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:960px;margin:0 auto;}
-  .offer{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s ease,border-color .4s ease;}
-  .offer:hover{transform:translateY(-6px);border-color:rgba(216,168,90,.5);}
-  .offer .media{position:relative;aspect-ratio:16/10;overflow:hidden;}
-  .offer .media img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease;}
-  .offer:hover .media img{transform:scale(1.05);}
-  .offer .o-body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1;}
-  .offer .o-sub{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
-  .offer h3{font-size:26px;font-weight:500;margin:8px 0 12px;}
-  .offer p{font-size:16px;color:var(--bone-dim);margin-bottom:22px;flex:1;}
-  .offer .o-link{align-self:flex-start;font-size:15px;color:var(--gold-2);border-bottom:1px solid rgba(216,168,90,.4);padding-bottom:3px;transition:border-color .3s;}
-  .offer .o-link:hover{border-color:var(--gold-2);}
-
-  /* stimmen */
-  .voices{background:var(--bg);}
-  .voices-carousel{max-width:680px;margin-inline:auto;}
-  /* Die Stimmen stehen bewusst hell auf der dunklen Seite - wie ein
-     aufgeschlagenes Blatt Papier, das den Blick haelt. */
-  .voices-viewport{overflow:hidden;border-radius:16px;box-shadow:0 34px 74px -34px rgba(0,0,0,.9);}
-  .voices-track{display:flex;transition:transform .6s cubic-bezier(.2,.7,.2,1);}
-  /* Im Karussell ohne eigene Ecken und Rahmen - beim Weiterschieben sollen
-     die hellen Karten eine durchgehende Flaeche bilden, keine Naht zeigen. */
-  .voices-track .voice{flex:0 0 100%;border-radius:0;border:0;}
+  /* --- Stimmen 2x2 ------------------------------------------------------ */
+  .voices{background:var(--bg2);}
+  .voices-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1060px;margin-inline:auto;}
   .voice{background:linear-gradient(180deg,#f7f2e9 0%,#ebe3d4 100%);border:1px solid rgba(255,255,255,.55);
-    border-radius:16px;padding:40px 36px;position:relative;}
+    border-radius:16px;padding:36px 34px 30px;display:flex;flex-direction:column;box-shadow:0 34px 74px -38px rgba(0,0,0,.9);}
   .voice .mark{font-family:var(--serif);font-size:64px;line-height:.6;color:#c08a3c;opacity:.6;}
-  .voice p{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45;color:#241f18;margin:6px 0 18px;}
-  /* Wo ein Foto vorliegt, steht es klein und rund vor dem Namen. */
-  .voice .who{display:flex;align-items:center;gap:13px;font-size:14px;letter-spacing:.04em;color:#665e4e;}
-  .voice .who img{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;
-    box-shadow:0 7px 18px -9px rgba(0,0,0,.6);}
-  .voice .who b{color:#7a5116;font-weight:700;}
-  .voices-nav{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:28px;}
-  .v-arrow{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--bone);font-size:17px;font-family:var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s,color .3s;}
-  .v-arrow:hover{border-color:var(--gold);color:var(--gold-2);}
-  .voices-dots{display:flex;gap:9px;}
-  .voices-dots button{width:8px;height:8px;padding:0;border-radius:50%;border:none;background:var(--line);cursor:pointer;transition:background .3s,transform .3s;}
-  .voices-dots button.active{background:var(--gold);transform:scale(1.35);}
-  @media(max-width:540px){
-    .voice{padding:30px 24px;}
-    .voice p{font-size:19px;}
-  }
+  .voice p{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;color:#241f18;margin:6px 0 22px;flex:1;}
+  .voice .who{display:flex;align-items:center;gap:13px;font-size:14px;letter-spacing:.03em;color:#665e4e;line-height:1.4;}
+  .voice .who img{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 7px 18px -9px rgba(0,0,0,.6);}
+  .voice .who b{display:block;color:#7a5116;font-weight:700;font-size:15px;}
 
-  /* kontakt */
+  /* --- Aktuelles & Zusammenarbeit --------------------------------------- */
+  #aktuelles{background:var(--bg);}
+  .event{display:grid;grid-template-columns:1fr 1.1fr;max-width:1000px;margin-inline:auto;background:var(--panel);
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .4s ease;}
+  .event:hover{border-color:rgba(216,168,90,.5);}
+  .event .media{position:relative;min-height:100%;overflow:hidden;}
+  .event .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease;}
+  .event:hover .media img{transform:scale(1.04);}
+  .event .e-body{padding:clamp(30px,4vw,48px);}
+  .event .e-when{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
+  .event h3{font-size:clamp(28px,3.4vw,38px);font-weight:500;margin:10px 0 16px;}
+  .event p{color:var(--bone-dim);font-size:17px;margin-bottom:26px;}
+
+  /* --- Lass uns sprechen ------------------------------------------------ */
   .contact{position:relative;text-align:center;overflow:hidden;background:var(--bg2);}
   .contact .koru-wm{position:absolute;top:50%;left:50%;width:min(80vw,640px);height:min(80vw,640px);transform:translate(-50%,-50%);color:var(--gold);opacity:.06;animation:spin 140s linear infinite;}
-  .contact .inner{position:relative;z-index:2;max-width:680px;margin-inline:auto;}
-  .contact h2{font-size:clamp(31px,5.4vw,60px);font-weight:500;margin:18px 0 20px;}
-  .contact h2 em{color:var(--gold-2);}
+  .contact .inner{position:relative;z-index:2;max-width:700px;margin-inline:auto;}
+  .contact h2{font-size:clamp(31px,5.4vw,60px);font-weight:500;margin:0 0 22px;}
   .contact p{color:var(--bone-dim);font-size:18.5px;font-weight:300;margin-bottom:34px;}
-  .socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-  .socials a{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:15.5px;color:var(--bone);transition:border-color .3s,color .3s,background .3s;}
-  .socials a:hover{border-color:var(--gold);color:var(--gold-2);}
 
-  /* kooperationspartner */
-  #partner .partners{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:840px;margin-inline:auto;}
-  .partner{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:36px 28px;transition:transform .4s ease,border-color .4s ease;}
-  .partner:hover{transform:translateY(-6px);border-color:rgba(216,168,90,.5);}
-  .partner .logo-chip{width:210px;height:104px;padding:0 22px;border-radius:16px;background:var(--bone);display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 16px 34px -18px rgba(0,0,0,.75);}
-  .partner .logo-chip img{max-height:72px;max-width:166px;width:auto;height:auto;object-fit:contain;}
-  .partner h3{font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:9px;}
-  .partner p{font-size:15.5px;color:var(--bone-dim);margin-bottom:18px;max-width:34ch;}
-  .partner .p-link{font-size:15px;color:var(--gold-2);border-bottom:1px solid rgba(216,168,90,.45);padding-bottom:3px;transition:border-color .3s;}
-  .partner:hover .p-link{border-color:var(--gold-2);}
-  .partner .ad-note{font-size:12px;color:var(--muted);margin-top:12px;letter-spacing:.03em;}
-  /* Der Rabattcode steht in der Zeile mit, bleibt aber deutlich sichtbar */
-  .partner p .code{color:var(--gold-2);font-weight:700;letter-spacing:.06em;}
-
-  /* Footer: die Startseite hat als einzige Seite einen mehrspaltigen Footer */
+  /* --- Footer ----------------------------------------------------------- */
   footer{padding:56px 0 clamp(128px,16vw,196px);background:var(--bg);text-align:left;}
   footer .f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px;align-items:start;}
-  footer .brand{display:flex;margin-bottom:12px;}
-  footer p{font-size:15px;color:var(--muted);max-width:34ch;}
+  footer .f-name{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--bone);margin-bottom:6px;}
+  footer p{font-size:15px;color:var(--muted);max-width:36ch;}
   footer h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
   footer a.fl{display:block;font-size:15px;color:var(--bone-dim);padding:4px 0;transition:color .25s;}
   footer a.fl.social{display:flex;align-items:center;gap:9px;}
@@ -210,64 +162,54 @@
   footer .copy{grid-column:1/-1;border-top:1px solid var(--line);margin-top:34px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--muted);}
   footer .copy a{color:var(--muted);transition:color .25s;}
   footer .copy a:hover{color:var(--bone-dim);}
-  footer .copy .legal a{margin-left:2px;}
 
   @media(max-width:900px){
+    nav .brand{font-size:19px;}
+    nav .brand .b-sub{font-size:10.5px;letter-spacing:.12em;}
     .saeulen-grid{grid-template-columns:1fr;}
-    /* Am Handy bestimmt das FOTO die Hoehe der Kachel: kein aspect-ratio, kein
-       backdrop-filter, keine Maske. Genau diese drei Techniken sind vorher auf
-       aelteren Handy-Browsern ausgefallen - dann hatte die Kachel keine Hoehe
-       mehr, das Bild schrumpfte zum Streifen und der Grund wurde undurchsichtig.
-       Jetzt laeuft das Bild normal im Textfluss: es ist immer ganz zu sehen. */
-    .pillar{display:block;position:relative;aspect-ratio:auto;min-height:340px;background:var(--panel);}
-    .pillar img{position:relative;inset:auto;width:100%;height:auto;}
-    /* Das Natur-Foto ist das flachste: es blieb deutlich ueber dem Kachelende
-       stehen, darunter lag flache Farbe - das war die harte Kante. Es fuellt
-       die Kachelhoehe jetzt aus und fadet weich aus wie die anderen.
-       min-height statt aspect-ratio, damit es auch auf aelteren Handys greift. */
-    .saeulen-grid .pillar:nth-child(3) img{min-height:340px;object-fit:cover;object-position:center 42%;}
+    /* Am Handy bestimmt das Foto die Kachel: kein aspect-ratio, keine Maske
+       (beides fiel frueher auf aelteren Handy-Browsern aus). */
+    .pillar{display:block;aspect-ratio:auto;background:var(--panel);}
+    .pillar img{position:relative;inset:auto;width:100%;height:auto;min-height:420px;object-fit:cover;}
     .pillar::after{content:none;}
-    .pillar h3{font-size:25px;margin:4px 0 8px;}
-    .pillar h3 span{font-size:12.5px;margin-top:5px;}
-    .pillar p{font-size:14.5px;line-height:1.55;}
-    /* Der Text liegt unten im Bild auf einem einfachen Verlauf - oben laeuft er
-       durchsichtig aus, sodass das Foto sichtbar bleibt. */
-    .pillar .p-body{position:absolute;left:0;right:0;bottom:0;padding:26px 22px 22px;
-      text-shadow:0 2px 10px rgba(6,8,5,.9);
-      background:linear-gradient(180deg,rgba(9,11,8,0) 0%,rgba(9,11,8,.58) 24%,rgba(9,11,8,.84) 58%,rgba(9,11,8,.92) 100%);}
-    /* Der Hero-Verlauf traegt am Handy mehr Text auf engerem Raum */
+    .pillar h3{font-size:28px;}
+    .pillar p{font-size:15px;line-height:1.55;}
+    .pillar .p-body{position:absolute;left:0;right:0;bottom:0;padding:30px 22px 22px;text-shadow:0 2px 10px rgba(6,8,5,.9);
+      background:linear-gradient(180deg,rgba(9,11,8,0) 0%,rgba(9,11,8,.62) 24%,rgba(9,11,8,.86) 58%,rgba(9,11,8,.94) 100%);}
     .hero-bg::after{background:
       radial-gradient(120% 90% at 50% 0%,transparent 40%,rgba(12,14,11,.5) 100%),
       linear-gradient(180deg,rgba(12,14,11,.6) 0%,rgba(12,14,11,.18) 22%,rgba(12,14,11,.8) 54%,rgba(12,14,11,.99) 100%);}
-    .hero .eyebrow{font-size:12px;letter-spacing:.12em;}
-    .about-grid{grid-template-columns:1fr;}
-    .about-visual{aspect-ratio:4/4;max-height:62vh;}
-    .offers-grid{grid-template-columns:1fr;}
-    #partner .partners{grid-template-columns:1fr;}
-    footer .f-grid{grid-template-columns:1fr 1fr;}
+    .hero h1{font-size:clamp(40px,11vw,66px);}
     .hero-koru{opacity:.05;}
     .scrollcue{display:none;}
-    .hero h1{font-size:clamp(40px,11vw,66px);}
+    .chapter{grid-template-columns:1fr;}
+    .chapter.flip .ch-media{order:0;}
+    .ch-media{max-width:460px;width:100%;margin-inline:auto;}
+    .voices-grid{grid-template-columns:1fr;}
+    .event{grid-template-columns:1fr;}
+    .event .media{min-height:0;}
+    .event .media img{position:relative;height:auto;}
+    footer .f-grid{grid-template-columns:1fr 1fr;}
   }
   @media(max-width:540px){
-    /* "Wie du wieder zurück zu dir findest" stand sonst bis auf 4 px an den
-       Rand - auf schmalen Geraeten eine Spur kleiner. */
-    .sec-head h2{font-size:28px;}
+    .sec-head h2{font-size:30px;}
+    .voice{padding:30px 24px 26px;}
+    .voice p{font-size:18px;}
     footer .f-grid{grid-template-columns:1fr;}
   }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://wairua-spirit.de/#business",
-  "name": "Wairua.Spirit – Michael Storz",
-  "description": "Naturverbindung, neue Männlichkeit und Retreats: Einzelbegleitung für Männer, Rituale im Jahreskreis und Auszeiten in der Natur im Raum Landsberg am Lech / Bayern.",
+  "@type": "Person",
+  "@id": "https://wairua-spirit.de/#michael",
+  "name": "Michael Storz",
+  "jobTitle": "Wildnispädagoge & Naturmentor",
+  "description": "Wildnispädagoge und Naturmentor in Landsberg am Lech. Naturverbindung für Menschen, die wieder spüren wollen, wer sie wirklich sind.",
   "url": "https://wairua-spirit.de",
   "image": "https://wairua-spirit.de/assets/pillar-verbindung.jpg",
   "email": "info@wairua-spirit.de",
   "telephone": "+491602302132",
-  "founder": { "@type": "Person", "name": "Michael Storz" },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Zehnerweg 13",
@@ -276,38 +218,7 @@
     "addressRegion": "Bayern",
     "addressCountry": "DE"
   },
-  "areaServed": [
-    { "@type": "City", "name": "Landsberg am Lech" },
-    { "@type": "State", "name": "Bayern" }
-  ],
-  "knowsAbout": [
-    "Naturverbindung", "Neue Männlichkeit", "Wildnispädagogik", "Einzelbegleitung für Männer",
-    "Jahreskreisfeste", "Rituale", "Kakaozeremonie", "Retreats"
-  ],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Angebote",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "url": "https://wairua-spirit.de/begleitung.html",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Der Weg des Erdhüters – 4-monatige Einzelbegleitung für Männer",
-          "description": "Vier Monate Einzelbegleitung für Männer, draußen in der Natur, mit vier Tagen im Freien und vier Online-Treffen – für ein Ende des inneren Kampfes."
-        }
-      },
-      {
-        "@type": "Offer",
-        "url": "https://wairua-spirit.de/retreat.html",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Winter-Retreat an der Nordsee",
-          "description": "Fünf Tage Auszeit in der dunklen Jahreszeit, in kleiner Gruppe."
-        }
-      }
-    ]
-  },
+  "knowsAbout": ["Naturverbindung", "Wildnispädagogik", "Naturmentoring"],
   "sameAs": [
     "https://www.instagram.com/wairua.spirit/",
     "https://www.youtube.com/@wairua-spirit"
@@ -319,7 +230,7 @@
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "name": "Michaels Weg zur Naturverbindung",
-  "description": "Ein Gespräch über Michaels Weg zur Naturverbindung und zur Arbeit mit Wairua.Spirit.",
+  "description": "Ein Gespräch über Michaels Weg vom Projektmanager in die Wildnis und zur Naturverbindung.",
   "thumbnailUrl": "https://wairua-spirit.de/assets/Bild1.jpg",
   "contentUrl": "https://www.youtube.com/watch?v=Oycoo_5ajwk",
   "embedUrl": "https://www.youtube-nocookie.com/embed/Oycoo_5ajwk",
@@ -331,23 +242,21 @@
   <div class="grain"></div>
 
   <nav id="nav">
-    <a href="#top" class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" />Wairua.Spirit</a>
+    <a href="#top" class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" /><span class="b-txt">Michael Storz<span class="b-sub">Wildnispädagoge &amp; Naturmentor</span></span></a>
     <div class="links">
-      <a href="#wairua">WAIRUA</a>
-      <a href="#saeulen">Die drei Wege</a>
-      <a href="#angebote">Angebote</a>
-      <a href="#ueber">Über Michael</a>
+      <a href="#natur">Natürlich · Wild · Verbunden</a>
+      <a href="#weg">Mein Weg</a>
       <a href="#stimmen">Stimmen</a>
+      <a href="#aktuelles">Aktuelles</a>
       <a href="#kontakt" class="cta">Schreib mir</a>
     </div>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </nav>
   <div class="mobile-menu" id="mobileMenu" inert>
-    <a href="#wairua">WAIRUA</a>
-    <a href="#saeulen">Die drei Wege</a>
-    <a href="#angebote">Angebote</a>
-    <a href="#ueber">Über Michael</a>
+    <a href="#natur">Natürlich · Wild · Verbunden</a>
+    <a href="#weg">Mein Weg</a>
     <a href="#stimmen">Stimmen</a>
+    <a href="#aktuelles">Aktuelles</a>
     <a href="#kontakt">Schreib mir</a>
   </div>
 
@@ -355,87 +264,99 @@
     <div class="hero-bg" id="heroBg"><img src="assets/pillar-verbindung.jpg" srcset="assets/pillar-verbindung-900.jpg 900w, assets/pillar-verbindung.jpg 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" alt="Michael steht mit geschlossenen Augen im Fluss, die Hände auf Herz und Bauch" /></div>
     <span class="koru hero-koru"></span>
     <div class="wrap hero-inner">
-      <div class="eyebrow">Naturverbindung · Neue Männlichkeit · Retreats</div>
-      <h1>Zurück zu deiner <em>wahren Natur</em>.</h1>
-      <p class="lead">Ich bin Michael und begleite dich dabei, dich zu erinnern, wer du eigentlich bist. In der Natur, auf deinem Weg als Mann und bei Retreats, damit du deine Wurzeln wieder spüren kannst.</p>
+      <h1><span>Natürlich.</span><span><em>Wild.</em></span><span>Verbunden.</span></h1>
+      <p class="lead">Mein Weg führte mich vom Leben als Projektmanager in die Wildnis. Das war für mich keine Flucht, sondern eine Heimkehr. Heute teile ich, was ich dort gelernt habe, mit Menschen, die wieder spüren wollen, wer sie wirklich sind.</p>
       <div class="hero-cta">
-        <a href="#angebote" class="btn btn-primary">Komm mit nach draußen →</a>
-        <a href="#ueber" class="btn btn-ghost">Mehr zu mir</a>
+        <a href="#kontakt" class="btn btn-primary">Schreib mir</a>
       </div>
     </div>
     <div class="scrollcue"><span>scrollen</span><span class="line"></span></div>
   </header>
 
-  <section class="intro" id="wairua">
-    <span class="koru koru-wm"></span>
-    <div class="wrap inner">
-      <div class="eyebrow reveal">WAIRUA · Der Geist in allem</div>
-      <div class="big reveal d1">Wir sind schnell geworden – und haben dabei vergessen, <em>wer wir wirklich sind</em>.</div>
-      <p class="reveal d2">In der Kultur der Māori Neuseelands beschreibt WAIRUA das unsichtbare Band, das alles miteinander verwebt. Nichts existiert isoliert. Mensch, Natur und jedes noch so kleine Detail tragen eine eigene, unverwechselbare Essenz in sich – verwurzelt in einer festen Bestimmung im Kreis des Lebens.</p>
-      <p class="reveal d2">Trennen wir uns von diesem Bewusstsein, verblasst nicht nur die Verbindung zur Welt, sondern auch das Gefühl für uns selbst. Wir hetzen durch Tage, sammeln Eindrücke statt echter Begegnungen und funktionieren bloß noch, wo eigentlich Leben stattfinden sollte.</p>
-      <p class="reveal d3">Die Lösung liegt nicht darin, uns neu zu erfinden, sondern uns wieder zu erinnern. Sobald wir dem Einzigartigen in uns und um uns herum mit echter Achtsamkeit begegnen, finden wir mühelos an den Ort zurück, der immer schon für uns reserviert war.</p>
-    </div>
-  </section>
-
-  <section id="saeulen">
+  <section id="natur">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Die 3 Wege</div>
-        <h2>Wie du wieder zurück zu dir findest</h2>
-      </div>
       <div class="saeulen-grid stagger">
         <div class="pillar">
-          <img src="assets/about-1.jpg" srcset="assets/about-1-600.jpg 600w, assets/about-1.jpg 1100w" sizes="(max-width:900px) 92vw, 470px" width="1100" height="969" loading="lazy" alt="Michael lächelt in die Ferne, im Hintergrund grünes Laub" />
+          <img src="assets/pillar-natur.jpg" srcset="assets/pillar-natur-600.jpg 600w, assets/pillar-natur.jpg 1100w" sizes="(max-width:900px) 92vw, 380px" width="1100" height="733" loading="lazy" alt="Eine Hand mit Koru-Tätowierung liegt auf einem Baumstamm" />
           <div class="p-body">
-            <h3>Verbindung<span>Der Weg nach innen</span></h3>
-            <p>Weil wir uns im Lärm des Alltags leicht selbst verlieren. Wenn du ganz erwartungsfrei in die Stille gehst, spürst du wieder, wer du hinter all den Rollen und Anforderungen im Kern wirklich bist.</p>
+            <h3>Natürlich</h3>
+            <p>Der Wald fragt nicht nach deinem Lebenslauf, und der Fluss will nicht, dass du schneller wirst. In der Natur musst du nichts darstellen.</p>
+          </div>
+        </div>
+        <div class="pillar pillar-brothers">
+          <img src="assets/moment-brothers.jpg" sizes="(max-width:900px) 92vw, 380px" width="1400" height="933" loading="lazy" alt="Michael und Alex greifen sich am Flussufer kraftvoll an den Händen und lachen" />
+          <div class="p-body">
+            <h3>Wild</h3>
+            <p>Wild sein heißt lebendig sein. Es ist der Teil in dir, der Feuer machen will, barfuß laufen möchte und singend im Regen tanzt.</p>
           </div>
         </div>
         <div class="pillar">
-          <img src="assets/pillar-gemeinschaft.jpg" srcset="assets/pillar-gemeinschaft-600.jpg 600w, assets/pillar-gemeinschaft.jpg 1051w" sizes="(max-width:900px) 92vw, 470px" width="1051" height="1400" loading="lazy" alt="Gruppe von Männern jubelt gemeinsam vor dem Tipi" />
+          <img src="assets/kachel-verbunden.jpg" srcset="assets/kachel-verbunden-600.jpg 600w, assets/kachel-verbunden.jpg 900w" sizes="(max-width:900px) 92vw, 380px" width="900" height="1125" loading="lazy" alt="Michael sitzt mit geschlossenen Augen im Schneidersitz auf einer Wiese am Fluss" />
           <div class="p-body">
-            <h3>Gemeinschaft<span>Der Weg ins Miteinander</span></h3>
-            <p>Weil wir nicht dafür gemacht sind, alles allein zu tragen. Im ehrlichen Austausch ohne Masken und Wertung erfährst du, wie heilsam es ist, unvoreingenommen gesehen zu werden und bedingungslos dazuzugehören.</p>
-          </div>
-        </div>
-        <div class="pillar">
-          <img src="assets/pillar-natur.jpg" srcset="assets/pillar-natur-600.jpg 600w, assets/pillar-natur.jpg 1100w" sizes="(max-width:900px) 92vw, 470px" width="1100" height="733" loading="lazy" alt="Eine Hand mit Koru-Tätowierung liegt auf einem Baumstamm" />
-          <div class="p-body">
-            <h3>Natur<span>Der Weg ins Fühlen</span></h3>
-            <p>Weil wir viel zu oft im eigenen Kopf gefangen sind. Der feste Boden unter deinen Füßen holt dich augenblicklich zurück in deinen Körper und schenkt dir deinen ganz eigenen, natürlichen Rhythmus wieder.</p>
+            <h3>Verbunden</h3>
+            <p>Wir sind nicht getrennt, wir sind Teil von etwas Größerem. Wenn wir das wieder spüren, verändert sich, wie wir mit uns selbst, mit anderen und mit der Erde umgehen.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="ueber">
-    <div class="wrap about-head reveal">
-      <h2 class="eyebrow">Über Michael</h2>
-      <div class="tags">
-        <span>Entdecker</span><span>Wildnispädagoge</span><span>Wegbegleiter</span><span>Bewegter</span><span>Sohn, Bruder &amp; Freund</span><span>Mensch</span>
-      </div>
-      <figure>
-        <blockquote class="ueber-quote">„Wir müssen bereit sein, uns von dem Leben zu lösen, das wir geplant haben, damit wir das Leben finden, das auf uns wartet."</blockquote>
-        <figcaption class="ueber-quote-src">Joseph Campbell</figcaption>
-      </figure>
-    </div>
-    <div class="wrap about-grid">
-      <div class="about-visual reveal">
-        <img src="assets/about-michael.jpg" width="1000" height="1250" loading="lazy" alt="Michael schnitzt Holz mit der Machete" />
-      </div>
-      <div class="about reveal d1">
-        <p>Geboren und aufgewachsen bin ich im ländlichen Süddeutschland. Dort durfte ich eine wundervolle Kindheit mit viel Zeit in der Natur und den heimischen Wäldern genießen.</p>
-        <p>Schon früh spürte ich aber, dass ich mich oft verstellte, um anderen zu gefallen. Authentisch ich selbst zu sein, fiel mir lange schwer, weil ich einfach nur dazugehören wollte.</p>
-        <p>Nach einer rebellischen Jugend standen mir alle Türen offen. Ich studierte Projektmanagement und begann eine Karriere in der Konzernwelt. Trotz äußerem Erfolg fühlte ich mich innerlich leer.</p>
-        <p>2019 hatte ich scheinbar alles erreicht – einen sicheren Job, eine stabile Beziehung, eine eigene Wohnung und klare Perspektiven – ich merkte jedoch, wie unglücklich ich tief in mir war.</p>
-        <p>2020 tauschte ich Sicherheit gegen Freiheit: Ich kündigte meinen Job, verkaufte die Wohnung und den Großteil meines Besitzes. Es folgte eine intensive, vierjährige Reise durch über zwölf Länder und zu mir selbst. Ich hatte endlich Zeit zu spüren, wer ich wirklich bin, welche Glaubenssätze mich begrenzen und wie ich mein Leben leben möchte.</p>
-        <p>Am prägendsten war meine Zeit bei den Māori in Neuseeland. Dort kam ich in tiefen Kontakt mit gelebter Naturspiritualität und echtem Verbundensein mit der Erde. Es war wie ein Rückerinnern daran, wo meine eigenen Wurzeln liegen, und mir wurde klar, dass mein Weg mich zurück nach Deutschland führt. Heute lebe ich im Raum Landsberg am Lech in Bayern, um mein eigenes Verständnis von Naturverbindung und Spiritualität mit der Welt zu teilen.</p>
-      </div>
-    </div>
+  <section id="weg">
     <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="eyebrow">Über mich</div>
+        <h2>Mein Weg</h2>
+      </div>
+
+      <div class="chapter">
+        <figure class="ch-media reveal">
+          <img src="assets/weg-damals.jpg" width="640" height="800" loading="lazy" alt="Michael 2018 im Anzug mit Krawatte, Bewerbungsfoto vor grauem Hintergrund" />
+          <figcaption>Projektmanager · 2018</figcaption>
+        </figure>
+        <div class="reveal d1">
+          <div class="ch-head"><span class="eyebrow">bis 2019</span><h3>Damals</h3></div>
+          <div class="ch-text">
+            <p>Geboren und aufgewachsen bin ich im ländlichen Süddeutschland. Meine Kindheit war wundervoll: viel Zeit draußen, in den Wäldern meiner Heimat.</p>
+            <p>Schon früh spürte ich aber, dass ich mich oft verstellte, um anderen zu gefallen. Ich wollte dazugehören, und ich selbst zu sein fiel mir lange schwer.</p>
+            <p>Nach einer rebellischen Jugend standen mir alle Türen offen. Ich studierte Projektmanagement und machte Karriere in der Konzernwelt.</p>
+            <p>2019 hatte ich scheinbar alles erreicht: einen sicheren Job, eine stabile Beziehung, eine eigene Wohnung und klare Perspektiven. Und doch merkte ich, wie unglücklich ich tief in mir war.</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="weg-quote reveal">
+        <blockquote>„Wir müssen bereit sein, uns von dem Leben zu lösen, das wir geplant haben, damit wir das Leben finden, das auf uns wartet.“</blockquote>
+        <figcaption>Joseph Campbell</figcaption>
+      </figure>
+
+      <div class="chapter flip">
+        <figure class="ch-media placeholder reveal">
+          <span class="koru"></span>
+          <span>Foto folgt<br />Neuseeland · 2023</span>
+        </figure>
+        <div class="reveal d1">
+          <div class="ch-head"><span class="eyebrow">2020 – 2024</span><h3>Der Aufbruch</h3></div>
+          <div class="ch-text">
+            <p>2020 tauschte ich Sicherheit gegen Freiheit. Ich kündigte meinen Job und verkaufte den Großteil meines Besitzes. Es folgten vier intensive Jahre auf Reisen, durch über zwölf Länder und zu mir selbst. Endlich hatte ich Zeit zu spüren und herauszufinden, wer ich wirklich bin und wie ich leben möchte.</p>
+            <p>Am meisten geprägt hat mich die Zeit bei den Māori in Neuseeland. Dort erlebte ich, wie Naturspiritualität gelebt wird und wie es sich anfühlt, tief mit der Erde verbunden zu sein. Es war wie ein Rückerinnern an meine eigenen Wurzeln, und mir wurde klar, dass mein Weg mich wieder nach Hause führt.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <figure class="ch-media reveal">
+          <img src="assets/moment-bodywork.jpg" width="1400" height="935" loading="lazy" alt="Michael kniet in einem offenen Zelt neben einem Menschen, der auf einer Matte liegt, und legt ihm die Hände auf" style="object-position:40% center" />
+        </figure>
+        <div class="reveal d1">
+          <div class="ch-head"><span class="eyebrow">seit 2024</span><h3>Heute</h3></div>
+          <div class="ch-text">
+            <p>Zurück in Deutschland fand ich 2024 zur Wildnispädagogik, unter anderem durch meine Zusammenarbeit mit der <a href="https://wildnisschule-naturgefuehl.de/" target="_blank" rel="noopener">Wildnisschule Naturgefühl</a>. Heute habe ich das Privileg, Naturverbindung zu leben und meine Erfahrung an andere weiterzugeben. Zum ersten Mal habe ich das Gefühl, wirklich angekommen zu sein.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="about-video reveal">
-        <p class="video-cap">Mehr über meinen Weg erfährst du in diesem Gespräch:</p>
+        <p class="video-cap">Mehr zu meinem Weg in diesem Gespräch:</p>
         <div class="video-facade" data-id="Oycoo_5ajwk" role="button" tabindex="0" aria-label="Video über Michael abspielen">
           <img src="assets/Bild1.jpg" width="903" height="508" loading="lazy" alt="Michael im Interview – Ausschnitt aus dem Video" />
           <span class="play" aria-hidden="true"></span>
@@ -444,95 +365,46 @@
     </div>
   </section>
 
-  <section class="offers" id="angebote">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <div class="eyebrow">Angebote</div>
-        <h2>Komm mit nach <em>draußen</em></h2>
-        <p>Ob im geschützten Raum meiner Einzelbegleitung oder in der getragenen Gemeinschaft eines Retreats – dies ist deine Einladung, den Alltag für einen Moment anzuhalten, dich wieder spüren zu lernen und neue Kraft aus der Natur zu schöpfen.</p>
-      </div>
-      <div class="offers-grid stagger">
-        <a class="offer" href="begleitung.html">
-          <div class="media"><img src="assets/angebot-einzelbegleitung.jpg" srcset="assets/angebot-einzelbegleitung-600.jpg 600w, assets/angebot-einzelbegleitung.jpg 1100w" sizes="(max-width:900px) 92vw, 470px" width="1100" height="733" loading="lazy" alt="Michael sitzt still am Wasser" /></div>
-          <div class="o-body">
-            <div class="o-sub">Einzelbegleitung für Männer</div>
-            <h3>Der Weg des Erdhüters</h3>
-            <p>Vier Monate für Männer, die den Kampf gegen sich selbst beenden wollen. Zusammen erwecken wir die Kraft des Erdhüters in dir – ein Archetyp, der für Verwurzelung und Präsenz steht und aus innerer Ruhe heraus handelt.</p>
-            <span class="o-link">Mehr erfahren →</span>
-          </div>
-        </a>
-        <a class="offer" href="retreat.html">
-          <div class="media"><img src="assets/moment-fire.jpg" srcset="assets/moment-fire-800.jpg 800w, assets/moment-fire.jpg 1400w" sizes="(max-width:900px) 92vw, 470px" width="1400" height="933" loading="lazy" alt="Mensch am Feuer in der Dämmerung" /></div>
-          <div class="o-body">
-            <div class="o-sub">Retreats</div>
-            <h3>Auszeit an der Nordsee</h3>
-            <p>Das Winter-Retreat im Dezember 2026, um in der dunklen Jahreszeit anzukommen und gemeinsam das Jahr abzuschließen. Deine Einladung, still zu werden, zu reflektieren und dich tief mit dir zu verbinden.</p>
-            <span class="o-link">Mehr erfahren →</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="voices" id="stimmen">
     <div class="wrap">
       <div class="sec-head center reveal">
         <div class="eyebrow">Stimmen</div>
-        <h2>Was Menschen erleben</h2>
+        <h2>Was andere teilen</h2>
       </div>
-      <div class="voices-carousel" id="voicesCarousel" role="group" aria-roledescription="Karussell" aria-label="Stimmen von Teilnehmenden">
-        <div class="voices-viewport">
-          <div class="voices-track" id="voicesTrack">
-            <div class="voice"><div class="mark">„</div><p>Mit Michael in der Natur unterwegs zu sein, ist jedes Mal eine Bereicherung. Er verbindet Feingefühl und Achtsamkeit mit einer klaren, kraftvollen Präsenz – und schafft Räume für Leichtigkeit, Vertrauen und echtes Wachstum. Seine Arbeit ist eine Einladung, die Natur und sich selbst tiefer zu entdecken.</p><div class="who"><img src="assets/stimme-ingmar.jpg" width="200" height="200" loading="lazy" alt="Ingmar Gröhn" /><span><b>Ingmar Gröhn</b> · Gründer, Wildnisschule Naturgefühl</span></div></div>
-            <div class="voice"><div class="mark">„</div><p>Ich kenne niemanden, der dir die Natur und ihre Schätze so gut nahebringen kann wie Michael. Durch seine Arbeit kommt der Mensch wieder bei sich selbst an, kommt wieder in Verbindung mit dem, was wirklich zählt, und kann sich erinnern, wer er tief in sich tatsächlich ist. Ein absolutes Muss für jeden, der genug hat von all dem künstlichen Lärm da draußen!</p><div class="who"><img src="assets/stimme-alexandra.jpg" width="200" height="200" loading="lazy" alt="Alexandra Kaschny" /><span><b>Alexandra Kaschny</b> · Somatische Begleiterin, Host des Podcasts „Written in the Body"</span></div></div>
-            <div class="voice"><div class="mark">„</div><p>Michael hat die Fähigkeit, auf die leisen Töne zu lauschen – im Innen und im Außen – und dadurch so eine Präsenz zu schaffen, die dir in jedem Moment eine unbeschreibliche Sicherheit und Wertschätzung bietet. Seine feine spürige Art durchs Leben und die Natur zu gehen, inspiriert mich immer wieder aufs Neue. Ich bin über jeden Schritt dankbar, den wir gemeinsam gehen dürfen und ihn als Wegbegleiter zu wissen. Als nahestehenden Freund und als Naturmentor.</p><div class="who"><img src="assets/stimme-fabienne.jpg" width="200" height="200" loading="lazy" alt="Fabienne Mäutner" /><span><b>Fabienne Mäutner</b> · Wildnispädagogin</span></div></div>
-            <div class="voice"><div class="mark">„</div><p>Ich habe Michael als einen Menschen kennengelernt, der sowohl im professionellen als auch im freundschaftlichen Miteinander immer wieder die goldene Mitte findet: Mit ihm lässt sich ausgelassen spielen, abenteuerlustig umherstreifen und kraftvoll philosophieren, aber auch achtsam in Stille sitzen, Emotionales teilen und zur Ruhe finden. Ich schätze seine humorvolle, feinfühlige und präsente Art, mit der er einen klaren, sicheren und facettenreichen Zugang zu inneren wie äußeren Entdeckungsräumen eröffnet.</p><div class="who"><img src="assets/stimme-anna.jpg" width="200" height="200" loading="lazy" alt="Anna Uhlmann" /><span><b>Anna Uhlmann</b> · Psychologin &amp; Wildnispädagogin</span></div></div>
-            <div class="voice"><div class="mark">„</div><p>Die Begegnungen mit den Männern haben mir gezeigt, wie viel Kraft im Miteinander liegt, wenn wir uns erlauben, echt zu sein. Es waren Tage voller Tiefe, Freude, Heilung und Verbundenheit – Tage, an die ich mich mein ganzes Leben erinnern werde.</p><div class="who"><b>Teilnehmer</b> · Männer-Retreat 2025</div></div>
-          </div>
-        </div>
-        <div class="voices-nav">
-          <button class="v-arrow" id="voicesPrev" aria-label="Voriges Testimonial">←</button>
-          <div class="voices-dots" id="voicesDots"></div>
-          <button class="v-arrow" id="voicesNext" aria-label="Nächstes Testimonial">→</button>
-        </div>
+      <div class="voices-grid stagger">
+        <figure class="voice"><div class="mark">„</div><p>Mit Michael in der Natur unterwegs zu sein, ist jedes Mal eine Bereicherung. Er verbindet Feingefühl und Achtsamkeit mit einer klaren, kraftvollen Präsenz – und schafft Räume für Leichtigkeit, Vertrauen und echtes Wachstum. Seine Arbeit ist eine Einladung, die Natur und sich selbst tiefer zu entdecken.</p><figcaption class="who"><img src="assets/stimme-ingmar.jpg" width="200" height="200" loading="lazy" alt="Ingmar" /><span><b>Ingmar</b>Gründer der Wildnisschule Naturgefühl</span></figcaption></figure>
+        <figure class="voice"><div class="mark">„</div><p>Ich kenne niemanden, der dir die Natur und ihre Schätze so gut nahebringen kann wie Michael. Durch seine Arbeit kommt der Mensch wieder bei sich selbst an, kommt wieder in Verbindung mit dem, was wirklich zählt, und kann sich erinnern, wer er tief in sich tatsächlich ist. Ein absolutes Muss für jeden, der genug hat von all dem künstlichen Lärm da draußen!</p><figcaption class="who"><img src="assets/stimme-alexandra.jpg" width="200" height="200" loading="lazy" alt="Alexandra" /><span><b>Alexandra</b>Somatische Begleiterin</span></figcaption></figure>
+        <figure class="voice"><div class="mark">„</div><p>Michael hat die Fähigkeit, auf die leisen Töne zu lauschen – im Innen und im Außen – und dadurch so eine Präsenz zu schaffen, die dir in jedem Moment eine unbeschreibliche Sicherheit und Wertschätzung bietet. Seine feine spürige Art durchs Leben und die Natur zu gehen, inspiriert mich immer wieder aufs Neue. Ich bin über jeden Schritt dankbar, den wir gemeinsam gehen dürfen und ihn als Wegbegleiter zu wissen. Als nahestehenden Freund und als Naturmentor.</p><figcaption class="who"><img src="assets/stimme-fabienne.jpg" width="200" height="200" loading="lazy" alt="Fabienne" /><span><b>Fabienne</b>Wildnispädagogin</span></figcaption></figure>
+        <figure class="voice"><div class="mark">„</div><p>Ich habe Michael als einen Menschen kennengelernt, der sowohl im professionellen als auch im freundschaftlichen Miteinander immer wieder die goldene Mitte findet: Mit ihm lässt sich ausgelassen spielen, abenteuerlustig umherstreifen und kraftvoll philosophieren, aber auch achtsam in Stille sitzen, Emotionales teilen und zur Ruhe finden. Ich schätze seine humorvolle, feinfühlige und präsente Art, mit der er einen klaren, sicheren und facettenreichen Zugang zu inneren wie äußeren Entdeckungsräumen eröffnet.</p><figcaption class="who"><img src="assets/stimme-anna.jpg" width="200" height="200" loading="lazy" alt="Anna" /><span><b>Anna</b>Psychologin &amp; Wildnispädagogin</span></figcaption></figure>
       </div>
+    </div>
+  </section>
+
+  <section id="aktuelles">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="eyebrow">Aktuelles &amp; Zusammenarbeit</div>
+        <h2>Komm mit <em>raus</em></h2>
+      </div>
+      <a class="event reveal" href="https://alexandra-kaschny.com/rhythmofyournature" target="_blank" rel="noopener">
+        <div class="media"><img src="assets/moment-meditation.jpg" width="1400" height="933" loading="lazy" alt="Menschen sitzen im Kreis auf einer Wiese am Fluss und meditieren" /></div>
+        <div class="e-body">
+          <div class="e-when">28.–30. Mai 2027 · Seminarhaus Sulzbrunn</div>
+          <h3>Rhythm of Your Nature</h3>
+          <p>Ein somatisches Live-Event: zweieinhalb Tage mit Körperarbeit, Breathwork, Kakaozeremonie, Männer- und Frauenkreisen und Lagerfeuer, mitten in der Natur.</p>
+          <span class="btn btn-ghost">Mehr erfahren →</span>
+        </div>
+      </a>
     </div>
   </section>
 
   <section class="contact glut" id="kontakt">
     <span class="koru koru-wm"></span>
     <div class="wrap inner">
-      <div class="eyebrow reveal">Kontakt</div>
-      <h2 class="reveal d1">Lass uns in <em>Verbindung</em>&nbsp;treten.</h2>
-      <p class="reveal d2">Eine kleine Nachricht reicht oft schon aus, um etwas Neues in Bewegung zu bringen. Teile mit mir, was dich gerade beschäftigt – ich freue mich darauf, von dir zu lesen.</p>
-      <div class="socials reveal d3">
-        <a href="https://wa.me/491602302132">WhatsApp</a>
-        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info@wairua-spirit.de" target="_blank" rel="noopener">E-Mail schreiben</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="partner">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <div class="eyebrow">Herzensempfehlungen</div>
-        <h2>Meine Kooperationspartner</h2>
-        <p>Menschen und Projekte, mit denen ich verbunden bin und die ich von Herzen empfehlen kann:</p>
-      </div>
-      <div class="partners stagger">
-        <a class="partner" href="https://wildnisschule-naturgefuehl.de/" target="_blank" rel="noopener">
-          <div class="logo-chip"><img src="assets/partner-wildnisschule.png" width="800" height="800" loading="lazy" alt="Wildnisschule Naturgefühl" /></div>
-          <h3>Wildnisschule Naturgefühl</h3>
-          <p>Ausbildungen, Kurse &amp; Retreats in Wildnispädagogik und Naturverbindung.</p>
-          <span class="p-link">Zur Wildnisschule →</span>
-        </a>
-        <a class="partner" href="https://suyana.shop/?rfsn=9071264.2bb10f9" target="_blank" rel="noopener">
-          <div class="logo-chip"><img src="assets/partner-suyana.svg" width="404" height="147" loading="lazy" alt="Suyana – Zeremonieller Kakao" /></div>
-          <h3>Suyana</h3>
-          <p>Zeremonieller Kakao – 10 % Rabatt mit <b class="code">WAIRUA10</b></p>
-          <span class="p-link">Zum Kakao-Shop →</span>
-          <span class="ad-note">* Affiliate-Link / Werbung</span>
-        </a>
+      <h2 class="reveal">Lass uns <em>sprechen</em></h2>
+      <p class="reveal d1">Du wünschst dir eine Begleitung? Du stellst gerade etwas Eigenes auf die Beine, bei dem wir zusammenwirken können? Oder du spürst einfach, dass wir etwas miteinander teilen? Dann schreib mir, und wir schauen gemeinsam, was entstehen will.</p>
+      <div class="reveal d2">
+        <a href="https://wa.me/491602302132" class="btn btn-primary" target="_blank" rel="noopener">Schreib mir auf WhatsApp</a>
       </div>
     </div>
   </section>
@@ -540,17 +412,15 @@
   <footer>
     <div class="wrap f-grid">
       <div>
-        <div class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" loading="lazy" />Wairua.Spirit</div>
-        <p>Zurück zu deiner wahren Natur.</p>
-        <p style="margin-top:6px;">Naturverbindung, neue Männlichkeit &amp; Retreats</p>
+        <div class="f-name">Michael Storz</div>
+        <p>Wildnispädagoge &amp; Naturmentor in Landsberg am Lech.</p>
       </div>
       <div>
-        <h4>Entdecken</h4>
-        <a class="fl" href="#wairua">WAIRUA</a>
-        <a class="fl" href="#saeulen">Die drei Wege</a>
-        <a class="fl" href="#angebote">Angebote</a>
-        <a class="fl" href="#ueber">Über Michael</a>
+        <h4>Auf dieser Seite</h4>
+        <a class="fl" href="#natur">Natürlich · Wild · Verbunden</a>
+        <a class="fl" href="#weg">Mein Weg</a>
         <a class="fl" href="#stimmen">Stimmen</a>
+        <a class="fl" href="#aktuelles">Aktuelles</a>
       </div>
       <div>
         <h4>Kontakt</h4>
@@ -559,81 +429,32 @@
         <a class="fl social" href="https://www.youtube.com/@wairua-spirit" target="_blank" rel="noopener"><svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 9.1l4.6 2.9-4.6 2.9z" fill="currentColor"/></svg>YouTube</a>
       </div>
       <div class="copy">
-        <span>© 2026 Wairua.Spirit · Michael Storz</span>
+        <span>© 2026 Michael Storz · Wairua.Spirit</span>
         <span class="legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
       </div>
     </div>
   </footer>
 
   <script>
-    // Navigationsleiste, mobiles Menue und die Reveal-Einblendungen stecken
-    // in assets/site.js - hier steht nur, was es nur auf der Startseite gibt.
+    // Navigationsleiste, mobiles Menue, Reveal und Funken stecken in assets/site.js.
 
     // YouTube-Vorschau: erst beim Klick wird das Video geladen (datensparsam)
     document.querySelectorAll('.video-facade').forEach(f=>{
       const load=()=>{
         if(f.classList.contains('playing')) return;
-        const id=f.dataset.id;
-        f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Video über Michael" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+        f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+f.dataset.id+'?autoplay=1&rel=0" title="Video über Michael" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
         f.classList.add('playing');
       };
       f.addEventListener('click',load);
       f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
     });
-    // Stimmen-Karussell: Pfeile + Punkte, sanftes Autoplay pausiert bei Interaktion/Hover
-    (function(){
-      const carousel=document.getElementById('voicesCarousel');
-      const track=document.getElementById('voicesTrack');
-      const dotsWrap=document.getElementById('voicesDots');
-      const slides=[...track.children];
-      const n=slides.length;
-      let idx=0, timer=null;
-      slides.forEach((_,i)=>{
-        const b=document.createElement('button');
-        b.setAttribute('aria-label','Testimonial '+(i+1));
-        if(i===0) b.classList.add('active');
-        b.addEventListener('click',()=>{go(i);restart();});
-        dotsWrap.appendChild(b);
-      });
-      const dots=[...dotsWrap.children];
-      // Nur das sichtbare Testimonial wird vorgelesen
-      function go(i){
-        idx=(i+n)%n;
-        track.style.transform='translateX(-'+(idx*100)+'%)';
-        dots.forEach((d,j)=>{d.classList.toggle('active',j===idx);d.setAttribute('aria-current',j===idx?'true':'false');});
-        slides.forEach((s,j)=>{
-          if(j===idx){s.removeAttribute('aria-hidden');s.removeAttribute('inert');}
-          else{s.setAttribute('aria-hidden','true');s.setAttribute('inert','');}
-        });
-      }
-      function next(){go(idx+1);}
-      function prev(){go(idx-1);}
-      // Wer Bewegung reduziert haben will, bekommt kein Autoplay
-      const mag=matchMedia('(prefers-reduced-motion: reduce)');
-      let angehalten=false;
-      function start(){stop();if(!angehalten&&!mag.matches)timer=setInterval(next,7000);}
-      function stop(){clearInterval(timer);timer=null;}
-      function restart(){stop();start();}
-      document.getElementById('voicesNext').addEventListener('click',()=>{next();restart();});
-      document.getElementById('voicesPrev').addEventListener('click',()=>{prev();restart();});
-      carousel.addEventListener('mouseenter',stop);
-      carousel.addEventListener('mouseleave',start);
-      // Sobald jemand tippt oder per Tastatur hineinspringt, bleibt es stehen
-      carousel.addEventListener('focusin',()=>{angehalten=true;stop();});
-      carousel.addEventListener('pointerdown',()=>{angehalten=true;stop();});
-      // Im Hintergrundtab nicht weiterlaufen lassen
-      document.addEventListener('visibilitychange',()=>{document.hidden?stop():start();});
-      go(0);
-      start();
-    })();
-    // subtle hero parallax
+    // leichte Hero-Parallaxe
     const heroBg=document.getElementById('heroBg');
     let ticking=false;
     addEventListener('scroll',()=>{
       if(ticking) return; ticking=true;
       requestAnimationFrame(()=>{
-        const y=Math.min(scrollY,900);
-        heroBg.style.transform='translateY('+(y*0.18)+'px)';
+        heroBg.style.transform='translateY('+(Math.min(scrollY,900)*0.18)+'px)';
         ticking=false;
       });
     },{passive:true});
