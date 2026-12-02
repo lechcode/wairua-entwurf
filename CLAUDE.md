@@ -8,8 +8,8 @@ Statische Website, **eine Datei pro Seite** — kein Build-System, kein npm, kei
 | Datei | Inhalt |
 |---|---|
 | `index.html` | **Landingpage** ohne Unterseiten (seit 02.12.2026): Michael Storz · Wildnispädagoge & Naturmentor |
-| `begleitung.html` | Der Weg des Erdhüters – 4-monatige Einzelbegleitung für Männer (**on hold** seit 02.12.2026: erreichbar, aber `noindex`, nicht verlinkt, nicht in der Sitemap) |
-| `retreat.html` | Winter-Retreat an der Nordsee, 9.–13.12.2026 (**on hold** seit 02.12.2026: erreichbar, aber `noindex`, nicht verlinkt, nicht in der Sitemap) |
+| `begleitung.html` | seit 02.12.2026 **archiviert**: Weiterleitungs-Stub auf die Startseite (`noindex`); Original „Der Weg des Erdhüters" in `_projekt/archiv-seiten/` + Git-Historie |
+| `retreat.html` | seit 02.12.2026 **archiviert**: Weiterleitungs-Stub auf die Startseite (`noindex`); Original Winter-Retreat in `_projekt/archiv-seiten/` + Git-Historie |
 | `rituale.html` | seit 12.09.2026 **offline** („erstmal"): Weiterleitungs-Stub auf die Startseite mit `noindex`, nicht in der Sitemap; Original in `_projekt/archiv-seiten/`, Bilder in `_projekt/archiv-assets-ungenutzt/` |
 | `impressum.html` · `datenschutz.html` | Rechtsseiten (bewusst `noindex`) |
 | `assets/` | Bilder, Schriften, `base.css`, `site.js` |
@@ -99,9 +99,13 @@ Zusammenarbeit (`#zusammenarbeit`, WhatsApp). Navigation: Aktuelles · Mein Weg 
 Zusammenarbeit + „Schreib mir". Neue Bilder: `assets/lp-*.jpg` (Quellen in `material/neue page/`).
 Kooperationspartner (inkl. Suyana-Affiliate) und WAIRUA-Einleitung sind dabei weggefallen.
 
-`begleitung.html` (850 €) und `retreat.html` (790 €) sind **on hold**: erreichbar, aber
-`noindex`, nicht verlinkt, nicht in der Sitemap — Michael kommt später darauf zurück.
-`rituale.html` ist seit 12.09.2026 offline (Weiterleitungs-Stub).
+`begleitung.html` (850 €) und `retreat.html` (790 €) sind seit 02.12.2026 **archiviert**
+(Weiterleitungs-Stubs wie `rituale.html`, Originale in `_projekt/archiv-seiten/`) — Michael
+will später ggf. darauf aufbauen. Die Datenschutz-Abschnitte zu Google Formulare/Kalender
+sind dafür raus (beim Reaktivieren aus der Git-Historie zurückholen).
+⚠️ **Handy-Hero:** Regeln für den Hero immer mit `header.hero` schreiben (base.css nutzt
+diesen Selektor, eine reine `.hero`-Regel greift nicht) und **keine `svh`** verwenden —
+Samsung Internet verwirft die Regel, dann liegt der Text wieder über dem Gesicht.
 ⚠️ Beim Entfernen eines `noindex` **immer** die URL in `sitemap.xml` nachtragen.
 
 **Domain:** Michael plant den Umzug auf `michael-storz.com` (Stand 01.12.2026 noch nicht gekauft).

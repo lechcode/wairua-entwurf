@@ -191,9 +191,14 @@
     /* Am Handy fuellt das Querformat-Foto nur den oberen Teil - so bleibt der
        Ausschnitt weiter und das Gesicht wird nicht formatfuellend. Das Foto
        beginnt erst unter der Kopfzeile (81 px), damit der Kopf nicht hinter
-       Name und Vorzeile rutscht; der Text folgt darunter. */
-    .hero{min-height:0;display:block;padding-top:calc(81px + max(50svh,340px) - 36px);}
-    .hero-bg{top:81px;bottom:auto;height:max(50svh,340px);overflow:hidden;}
+       Name und Vorzeile rutscht; Ueberschrift und Text stehen komplett
+       UNTER dem Foto, nie ueber dem Gesicht. Bewusst nur px/vw: aeltere
+       Handy-Browser (z. B. Samsung Internet) kennen svh nicht und haben die
+       ganze Regel verworfen - dann lag der Text wieder mitten im Gesicht. */
+    /* header.hero statt .hero: base.css setzt die Hero-Regeln mit header.hero,
+       das schlaegt eine reine Klasse - sonst greift hier nichts. */
+    header.hero{min-height:0;display:block;padding-top:calc(81px + 96vw + 18px);padding-top:calc(81px + min(96vw,560px) + 18px);}
+    .hero-bg{top:81px;bottom:auto;height:96vw;height:min(96vw,560px);overflow:hidden;}
     .hero-bg::after{background:
       linear-gradient(180deg,rgba(12,14,11,.25) 0%,rgba(12,14,11,0) 18%,rgba(12,14,11,.2) 62%,var(--bg) 100%);}
     .hero-inner{padding-bottom:64px;}
@@ -458,10 +463,13 @@
       f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
     });
     // leichte Hero-Parallaxe
+    // Am Handy steht der Text unter dem Foto - dort wuerde die Parallaxe das
+    // Foto beim Scrollen unter die Ueberschrift schieben, also nur am Desktop.
     const heroBg=document.getElementById('heroBg');
+    const schmal=matchMedia('(max-width:900px)');
     let ticking=false;
     addEventListener('scroll',()=>{
-      if(ticking) return; ticking=true;
+      if(ticking||schmal.matches){heroBg.style.transform='';return;} ticking=true;
       requestAnimationFrame(()=>{
         heroBg.style.transform='translateY('+(Math.min(scrollY,900)*0.18)+'px)';
         ticking=false;
