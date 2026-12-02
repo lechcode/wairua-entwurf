@@ -153,7 +153,9 @@
 
   /* --- Zusammenarbeit: Lass uns sprechen ------------------------------- */
   .contact{position:relative;text-align:center;overflow:hidden;background:var(--bg2);}
-  .contact .koru-wm{position:absolute;top:50%;left:50%;width:min(80vw,640px);height:min(80vw,640px);transform:translate(-50%,-50%);color:var(--gold);opacity:.06;animation:spin 140s linear infinite;}
+  /* Die Spirale richtet sich nach der Hoehe des Abschnitts, damit sie oben
+     und unten Luft hat und nie angeschnitten wird. */
+  .contact .koru-wm{position:absolute;top:50%;left:50%;height:min(76%,440px,86vw);width:auto;aspect-ratio:1/1;transform:translate(-50%,-50%);color:var(--gold);opacity:.07;animation:spin 140s linear infinite;}
   .contact .inner{position:relative;z-index:2;max-width:700px;margin-inline:auto;}
   .contact h2{font-size:clamp(31px,5.4vw,60px);font-weight:500;margin:16px 0 22px;}
   .contact p{color:var(--bone-dim);font-size:18.5px;font-weight:300;margin-bottom:34px;}
