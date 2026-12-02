@@ -7,9 +7,9 @@ Statische Website, **eine Datei pro Seite** — kein Build-System, kein npm, kei
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite |
-| `begleitung.html` | Der Weg des Erdhüters – 4-monatige Einzelbegleitung für Männer (**live**, indexierbar) |
-| `retreat.html` | Winter-Retreat an der Nordsee, 9.–13.12.2026 (**live**, indexierbar) |
+| `index.html` | **Landingpage** ohne Unterseiten (seit 02.12.2026): Michael Storz · Wildnispädagoge & Naturmentor |
+| `begleitung.html` | Der Weg des Erdhüters – 4-monatige Einzelbegleitung für Männer (**on hold** seit 02.12.2026: erreichbar, aber `noindex`, nicht verlinkt, nicht in der Sitemap) |
+| `retreat.html` | Winter-Retreat an der Nordsee, 9.–13.12.2026 (**on hold** seit 02.12.2026: erreichbar, aber `noindex`, nicht verlinkt, nicht in der Sitemap) |
 | `rituale.html` | seit 12.09.2026 **offline** („erstmal"): Weiterleitungs-Stub auf die Startseite mit `noindex`, nicht in der Sitemap; Original in `_projekt/archiv-seiten/`, Bilder in `_projekt/archiv-assets-ungenutzt/` |
 | `impressum.html` · `datenschutz.html` | Rechtsseiten (bewusst `noindex`) |
 | `assets/` | Bilder, Schriften, `base.css`, `site.js` |
@@ -87,12 +87,25 @@ via GitHub Pages auf wairua-spirit.de.
 - DNS bei IONOS: 4× **A** (`@` → 185.199.108–111.153) + **CNAME** (`www`).
 - **E-Mail läuft über Google Workspace** (MX-Records). ⚠️ **MX-Einträge niemals anfassen.**
 
-## Stand der Seiten (12.09.2026)
-Beide Angebotsseiten sind frei gegeben, indexierbar und in der `sitemap.xml`:
-`begleitung.html` (Der Weg des Erdhüters, 4-monatige Einzelbegleitung **für Männer**, 850 € — seit 05.09.2026 so positioniert: Kern ist „ein Ende des inneren Kampfes"), `retreat.html`
-(Winter-Retreat, 9.–13.12.2026, 790 €). `rituale.html` ist seit 12.09.2026 offline (Weiterleitungs-Stub, `noindex`, nicht in der Sitemap); die Startseite zeigt unter Angebote nur noch zwei Kacheln.
-Nur `impressum.html` und `datenschutz.html` bleiben absichtlich auf `noindex`.
+## Stand der Seiten (02.12.2026)
+**Die Startseite ist eine Landingpage ohne Unterseiten** (Texte von Michael, Entwurf in
+mehreren Feedback-Runden auf dem Branch `entwurf-landingpage`, am 02.12.2026 live):
+Kopfzeile „Michael Storz" + goldene Zeile „Wildnispädagoge & Naturmentor" ·
+Hero „Natürlich, Wild & Verbunden" (Text am Desktop rechts neben dem Gesicht, am Handy
+unter dem Foto, das erst unter der Kopfzeile beginnt) · drei Kacheln Natürlich/Wild/Verbunden ·
+Mein Weg (drei Blöcke ohne Überschriften, Fotos einheitlich 3:4, Campbell-Zitat, Video) ·
+Stimmen (2×2, nur Vorname + Kontext, Zitate ungekürzt) · Aktuelles (Rhythm of Your Nature) ·
+Zusammenarbeit (`#zusammenarbeit`, WhatsApp). Navigation: Aktuelles · Mein Weg · Stimmen ·
+Zusammenarbeit + „Schreib mir". Neue Bilder: `assets/lp-*.jpg` (Quellen in `material/neue page/`).
+Kooperationspartner (inkl. Suyana-Affiliate) und WAIRUA-Einleitung sind dabei weggefallen.
+
+`begleitung.html` (850 €) und `retreat.html` (790 €) sind **on hold**: erreichbar, aber
+`noindex`, nicht verlinkt, nicht in der Sitemap — Michael kommt später darauf zurück.
+`rituale.html` ist seit 12.09.2026 offline (Weiterleitungs-Stub).
 ⚠️ Beim Entfernen eines `noindex` **immer** die URL in `sitemap.xml` nachtragen.
+
+**Domain:** Michael plant den Umzug auf `michael-storz.com` (Stand 01.12.2026 noch nicht gekauft).
+Bis dahin bleibt `CNAME` auf wairua-spirit.de.
 
 **Anmelde- und Buchungswege** (in `datenschutz.html` § 8–9 beschrieben, bei
 Änderung dort mitziehen): Retreat über ein
@@ -104,8 +117,8 @@ Google-Formular · Einzelbegleitung über Google-Terminbuchung (Link steht
   Daten dort kennen den Preis nicht (beim Retreat sind Preis/Termin hinterlegt).
 - `retreat.html`: Der Sicherheitshinweis zu Breathwork (Kontraindikationen) ist
   beim Umbau der „Was dich erwartet"-Liste weggefallen — Michael weiß davon.
-- Das Hero-Bild der Startseite ist mit 245 KB der größte Einzelposten beim
-  ersten Aufruf (gesamt rund 386 KB); auf `begleitung.html` wiegt das Fluss-Hero 344 KB (q82 – Laub komprimiert schlecht, nicht weiter drücken).
+- Das Vorschaubild für WhatsApp/Google (`og-start.jpg`) zeigt noch das alte Fluss-Foto,
+  nicht das neue Header-Porträt.
 
 ## Inhalte
 Texte & Bilder stammen von Michael. Die Testimonials sind echt — nur mit seiner
