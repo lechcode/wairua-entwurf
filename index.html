@@ -189,10 +189,14 @@
     .pillar .p-body{position:absolute;left:0;right:0;bottom:0;padding:30px 22px 22px;text-shadow:0 2px 10px rgba(6,8,5,.9);
       background:linear-gradient(180deg,rgba(9,11,8,0) 0%,rgba(9,11,8,.62) 24%,rgba(9,11,8,.86) 58%,rgba(9,11,8,.94) 100%);}
     /* Am Handy fuellt das Querformat-Foto nur den oberen Teil - so bleibt der
-       Ausschnitt weiter und das Gesicht wird nicht formatfuellend. */
-    .hero-bg{bottom:auto;height:60svh;min-height:380px;overflow:hidden;}
+       Ausschnitt weiter und das Gesicht wird nicht formatfuellend. Das Foto
+       beginnt erst unter der Kopfzeile (81 px), damit der Kopf nicht hinter
+       Name und Vorzeile rutscht; der Text folgt darunter. */
+    .hero{min-height:0;display:block;padding-top:calc(81px + max(50svh,340px) - 36px);}
+    .hero-bg{top:81px;bottom:auto;height:max(50svh,340px);overflow:hidden;}
     .hero-bg::after{background:
-      linear-gradient(180deg,rgba(12,14,11,.55) 0%,rgba(12,14,11,.05) 22%,rgba(12,14,11,.25) 62%,var(--bg) 100%);}
+      linear-gradient(180deg,rgba(12,14,11,.25) 0%,rgba(12,14,11,0) 18%,rgba(12,14,11,.2) 62%,var(--bg) 100%);}
+    .hero-inner{padding-bottom:64px;}
     .scrollcue{display:none;}
     .chapter,.chapter.flip{grid-template-columns:1fr;}
     .chapter.flip .ch-media{order:0;}
