@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://wairua-spirit.de/sitemap.xml
+Disallow: /
