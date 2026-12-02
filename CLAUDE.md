@@ -94,7 +94,7 @@ Kopfzeile „Michael Storz" + goldene Zeile „Wildnispädagoge & Naturmentor" �
 Hero „Natürlich, Wild & Verbunden" (Text am Desktop rechts neben dem Gesicht, am Handy
 unter dem Foto, das erst unter der Kopfzeile beginnt) · drei Kacheln Natürlich/Wild/Verbunden ·
 Mein Weg (drei Blöcke ohne Überschriften, Fotos einheitlich 3:4, Campbell-Zitat, Video) ·
-Stimmen (2×2, nur Vorname + Kontext, Zitate ungekürzt) · Aktuelles (Rhythm of Your Nature) ·
+Stimmen (2×2, Vor- und Nachname + Kontext, Zitate ungekürzt) · Aktuelles (Rhythm of Your Nature) ·
 Zusammenarbeit (`#zusammenarbeit`, WhatsApp). Navigation: Aktuelles · Mein Weg · Stimmen ·
 Zusammenarbeit + „Schreib mir". Neue Bilder: `assets/lp-*.jpg` (Quellen in `material/neue page/`).
 Kooperationspartner (inkl. Suyana-Affiliate) und WAIRUA-Einleitung sind dabei weggefallen.
