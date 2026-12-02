@@ -197,7 +197,9 @@
        ganze Regel verworfen - dann lag der Text wieder mitten im Gesicht. */
     /* header.hero statt .hero: base.css setzt die Hero-Regeln mit header.hero,
        das schlaegt eine reine Klasse - sonst greift hier nichts. */
-    header.hero{min-height:0;display:block;padding-top:calc(81px + 96vw + 18px);padding-top:calc(81px + min(96vw,560px) + 18px);}
+    /* Die Ueberschrift greift ~70 px in den unteren, abgedunkelten Rand des
+       Fotos (unterhalb des Gesichts) - ganz darunter war Michael zu tief. */
+    header.hero{min-height:0;display:block;padding-top:calc(81px + 96vw - 70px);padding-top:calc(81px + min(96vw,560px) - 70px);}
     .hero-bg{top:81px;bottom:auto;height:96vw;height:min(96vw,560px);overflow:hidden;}
     .hero-bg::after{background:
       linear-gradient(180deg,rgba(12,14,11,.25) 0%,rgba(12,14,11,0) 18%,rgba(12,14,11,.2) 62%,var(--bg) 100%);}
