@@ -52,7 +52,22 @@
       'varying vec2 v;uniform float t;uniform vec2 g;' +
       'float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}' +
       'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);' +
-      'return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' + quelltext);
+      'return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
+      // s(): rundes Rauschen ohne Quadratgitter, -1 bis 1. Die dritte Achse ist
+      // die Zeit - die Formen veraendern sich an Ort und Stelle, statt als
+      // Muster ueber das Bild zu wandern. (Simplex nach Gustavson/Ashima)
+      'vec4 pm(vec4 x){x=(x*34.+1.)*x;return x-floor(x/289.)*289.;}' +
+      'float s(vec3 v){vec3 i=floor(v+dot(v,vec3(1./3.))),x0=v-i+dot(i,vec3(1./6.));' +
+      'vec3 g=step(x0.yzx,x0.xyz),l=1.-g,i1=min(g.xyz,l.zxy),i2=max(g.xyz,l.zxy);' +
+      'vec3 x1=x0-i1+1./6.,x2=x0-i2+1./3.,x3=x0-.5;i=i-floor(i/289.)*289.;' +
+      'vec4 p=pm(pm(pm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));' +
+      'vec4 j=p-49.*floor(p/49.),x_=floor(j/7.),y_=floor(j-7.*x_),x=(x_*2.+.5)/7.-1.,y=(y_*2.+.5)/7.-1.,k=1.-abs(x)-abs(y);' +
+      'vec4 b0=vec4(x.xy,y.xy),b1=vec4(x.zw,y.zw),s0=floor(b0)*2.+1.,s1=floor(b1)*2.+1.,sh=-step(k,vec4(0.));' +
+      'vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy,a1=b1.xzyw+s1.xzyw*sh.zzww;' +
+      'vec3 g0=vec3(a0.xy,k.x),g1=vec3(a0.zw,k.y),g2=vec3(a1.xy,k.z),g3=vec3(a1.zw,k.w);' +
+      'vec4 r=1.79284291-.85373472*vec4(dot(g0,g0),dot(g1,g1),dot(g2,g2),dot(g3,g3));' +
+      'vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;' +
+      'return 42.*dot(m*m,vec4(dot(g0,x0)*r.x,dot(g1,x1)*r.y,dot(g2,x2)*r.z,dot(g3,x3)*r.w));}' + quelltext);
     if (!ecke || !flaeche) return null;
     var prog = gl.createProgram();
     gl.attachShader(prog, ecke);
@@ -100,18 +115,26 @@
       'float seite=max(mix(.25,.0,weit)-v.x,v.x-mix(.5,.65,weit));' +
       'float rumpf=(1.-smoothstep(0.,.06,seite))*smoothstep(.48,.6,v.y);' +
       'float w=1.-max(kopf,rumpf);' +
-      'vec2 wind=vec2(n(v*vec2(7.,5.)+vec2(t*.42,t*.1)),n(v*vec2(5.,7.)+vec2(9.+t*.3,-t*.22)))-.5;' +
-      'float boee=.5+.5*n(vec2(t*.16,2.));' +
-      'vec3 c=texture2D(f,v+wind*.026*w*boee).rgb;' +
-      'float licht=n(v*vec2(4.2,3.4)+vec2(-t*.075,t*.05))*.65+n(v*vec2(9.,7.)+vec2(t*.13,-t*.06))*.35;' +
-      'c*=.86+.62*smoothstep(.42,.86,licht);' +
-      'c+=vec3(.16,.13,.045)*smoothstep(.56,.92,licht)*(.4+c.g);' +
+      // q: Bildkoordinaten ohne Verzerrung, damit alle Formen rund bleiben
+      'vec2 q=v*vec2(1.5,1.);' +
+      // grosse, traege Boe - sie verbiegt alles Kleinere, so entsteht nirgends eine Kante
+      'vec2 boe=vec2(s(vec3(q*1.3,t*.1)),s(vec3(q*1.3+vec2(19.2,7.4),t*.1)));' +
+      // darin wiegen sich die einzelnen Blattgruppen
+      'vec2 r=q*3.6+boe*.55;' +
+      'vec2 wiegen=vec2(s(vec3(r,t*.3)),s(vec3(r+vec2(41.3,12.9),t*.3)));' +
+      'vec2 zug=boe*.0115+wiegen*.0085;' +
+      'vec3 c=texture2D(f,v+zug*vec2(.667,1.)*w).rgb;' +
+      // Sonne durchs Laub: weiche Flecken, die aufgehen und vergehen. Im Mittel
+      // so hell wie das Foto, damit um Michael herum kein Hof entsteht.
+      'float licht=s(vec3(q*1.7+boe*.8,t*.085+20.));' +
+      'c*=1.+.17*licht;' +
+      'c+=vec3(.15,.12,.04)*smoothstep(.15,.95,licht)*(.25+c.g);' +
       'vec3 staub=vec3(0.);' +
       'for(int i=0;i<11;i++){float k=float(i);' +
-      'vec2 q=vec2(fract(h(vec2(k,1.3))+t*.006*(1.+h(vec2(k,4.)))+.02*sin(t*.4+k*2.)),fract(h(vec2(k,2.7))-t*.009*(.6+h(vec2(k,5.)))));' +
-      'float r=.0035+.009*h(vec2(k,6.1));' +
-      'float d=length((v-q)*vec2(1.5,1.));' +
-      'staub+=vec3(1.,.86,.55)*smoothstep(r,r*.2,d)*(.16+.3*h(vec2(k,7.)))*(.55+.45*sin(t*.7+k*3.1));}' +
+      'vec2 o=vec2(fract(h(vec2(k,1.3))+t*.006*(1.+h(vec2(k,4.)))+.02*sin(t*.4+k*2.)),fract(h(vec2(k,2.7))-t*.009*(.6+h(vec2(k,5.)))));' +
+      'float g=.0035+.009*h(vec2(k,6.1));' +
+      'float d=length((v-o)*vec2(1.5,1.));' +
+      'staub+=vec3(1.,.86,.55)*smoothstep(g,g*.2,d)*(.16+.3*h(vec2(k,7.)))*(.55+.45*sin(t*.7+k*3.1));}' +
       'gl_FragColor=vec4((c+max(staub,0.))*w,w);}');
     if (!s) { leinwand.remove(); return; }
 
@@ -125,7 +148,7 @@
       try {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, foto);
       } catch (e) { leinwand.remove(); return; }
-      var messen = function () { s.messen(.8, 1100); };
+      var messen = function () { s.messen(.6, 820); };
       messen();
       addEventListener('resize', messen, { passive: true });
       s.malen(8);
@@ -285,7 +308,7 @@
       'float nah=lage(p*.62+wind*1.4+3.,t,.17),fern=lage(p*1.12-wind+11.,t*.8,.2);' +
       // dicht oben an den Raendern, zur Mitte und nach unten laeuft es aus
       'float rand=smoothstep(.62,.0,v.y)*mix(1.,.34,smoothstep(.0,.42,v.x)*smoothstep(1.,.58,v.x));' +
-      'float zweig=smoothstep(.28,.66,n(v*vec2(3.4,2.6)+4.+wind*.3));' +
+      'float zweig=smoothstep(-.4,.35,s(vec3(v*vec2(2.6,1.9)+4.,t*.03)));' +
       'float a=max(nah*.95,fern*.62)*rand*zweig*.34;' +
       'gl_FragColor=vec4(vec3(.25,.27,.13)*a,a);}');
     if (!s) { leinwand.remove(); return; }
