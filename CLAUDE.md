@@ -108,6 +108,10 @@ diesen Selektor, eine reine `.hero`-Regel greift nicht) und **keine `svh`** verw
 Samsung Internet verwirft die Regel, dann liegt der Text wieder über dem Gesicht.
 ⚠️ Beim Entfernen eines `noindex` **immer** die URL in `sitemap.xml` nachtragen.
 
+**Stand 23.12.2026:** Aus dem Entwurf „Waldgang" (Branch `entwurf-waldgang`) sind auf Michaels Wunsch
+nur zwei Teile live: der untere Bereich (Schein, Spirale, Funken, keine Flammen) und der Header
+(kleineres Bild, Laub bewegt sich per WebGL, `assets/waldgang.js`; Wünsche in `_projekt/WUNSCH-REGISTER.md`).
+
 **Domain:** Michael plant den Umzug auf `michael-storz.com` (Stand 01.12.2026 noch nicht gekauft).
 Bis dahin bleibt `CNAME` auf wairua-spirit.de.
 
