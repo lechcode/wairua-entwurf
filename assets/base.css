@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Wairua.Spirit - Basis-Stylesheet
+   Michael Storz - Basis-Stylesheet
    Gemeinsame Grundlage aller Seiten: Tokens, Reset, Navigation, Buttons,
    Hero-Geruest, Footer, Reveal-Animation, Fokus.
    Seitenspezifisches steht weiterhin im <style>-Block der jeweiligen Seite
@@ -27,7 +27,7 @@
 /* --- Reset & Basis ------------------------------------------------------ */
 *{margin:0;padding:0;box-sizing:border-box;}
 /* Alegreya setzt Ziffern von Haus aus als Mediaevalziffern (mit Ober- und
-   Unterlaengen). In Preisen, Daten und neben Versalien - "WAIRUA10", "790 EUR",
+   Unterlaengen). In Preisen, Daten und neben Versalien - "28.-30. MAI", "790 EUR",
    "9.-13. Dezember" - wirken sie verrutscht. Deshalb ueberall Versalziffern. */
 body{background:var(--bg);color:var(--bone);font-family:var(--sans);font-weight:400;line-height:1.68;
   font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;

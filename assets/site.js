@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Wairua.Spirit - gemeinsames Seitenskript
+   Michael Storz - gemeinsames Seitenskript
    Laeuft auf allen Seiten: Navigationsleiste beim Scrollen, mobiles Menue,
    Einblenden beim Scrollen. Seitenspezifisches (Karussell, Video, Formular)
    bleibt im <script>-Block der jeweiligen Seite.
