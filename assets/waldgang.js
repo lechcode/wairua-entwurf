@@ -4,7 +4,7 @@
      1. Laub    - Wind und Licht im Laub hinter Michael (Hero)
      2. Weg     - die goldene Linie, die mit dem Scrollen mitgeht
      3. Blaetter- Blattschatten auf der hellen Lichtung (Stimmen)
-     4. Tannen  - Waldrand am Fuss der Lichtung
+     4. Tannen  - Blaetterdach am Eingang und Waldrand am Fuss der Lichtung
      5. Tiefe   - leichte Parallaxe der grossen Fotos (nur Desktop)
    Grundsatz wie in site.js: alles hier ist Zugabe. Ohne JavaScript, ohne WebGL
    oder bei reduzierter Bewegung steht die Seite vollstaendig da.
@@ -164,7 +164,7 @@
     var kopf = strecke.querySelector('.weg-kopf');
     var kapitel = [].slice.call(strecke.querySelectorAll('.chapter'));
     var band = strecke.querySelector('.weg-quote');
-    var tabelle = [], laenge = 0, bisSpirale = 0, yEnde = 0, ist = 0;
+    var fotos = [], tabelle = [], laenge = 0, bisSpirale = 0, yEnde = 0, ist = 0;
 
     var r = function (x) { return Math.round(x * 10) / 10; };
 
@@ -176,6 +176,7 @@
       };
       var K = kapitel.map(kasten), F = kapitel.map(function (c) { return kasten(c.querySelector('.ch-media')); });
       var B = kasten(band), S = kasten(kopf), T = kasten(kapitel[2].querySelector('.ch-text'));
+      fotos = F.map(function (f) { return [f.t, f.b]; });
       var mitte = o.width / 2, d, radius, zx, zy, start;
 
       if (breit.matches) {
@@ -192,7 +193,7 @@
         start = 90;
       } else {
         var x = K[0].l + 7, y = B.b, schwung = 1;
-        d = 'M' + r(x) + ' ' + r(K[0].t) + 'V' + r(y);
+        d = 'M' + r(x) + ' ' + r(F[0].b - 6) + 'V' + r(y);
         radius = 40;
         zy = K[2].b + 54;
         var stueck = (zy - y) / Math.max(2, Math.round((zy - y) / 150));
@@ -236,7 +237,9 @@
       var p = linie.getPointAtLength(l);
       [schein, funke].forEach(function (k) { k.setAttribute('cx', r(p.x)); k.setAttribute('cy', r(p.y)); });
       svg.classList.toggle('angekommen', l >= laenge - 2);
-      svg.classList.toggle('unterwegs', l > 4 && l < laenge - 2);
+      // Hinter einem Foto glimmt der Funke nicht, sonst quillt sein Schein am Rand hervor
+      var dahinter = fotos.some(function (f) { return p.y > f[0] && p.y < f[1]; }) && l < bisSpirale;
+      svg.classList.toggle('unterwegs', l > 4 && l < laenge - 2 && !dahinter);
     };
 
     var ziel = function () {
@@ -351,6 +354,70 @@
     addEventListener('resize', function () { clearTimeout(warten); warten = setTimeout(malen, 150); }, { passive: true });
   }
 
+  /* Blaetterdach: unter haengenden Zweigen hindurch tritt man auf die Lichtung. */
+  function dach() {
+    var leinwand = document.getElementById('blaetterdach');
+    if (!leinwand || !leinwand.getContext) return;
+    var letzte = 0;
+    var malen = function () {
+      var k = leinwand.getBoundingClientRect(), dichte = Math.min(devicePixelRatio || 1, 2);
+      if (Math.round(k.width) === letzte) return;
+      letzte = Math.round(k.width);
+      var B = k.width, H = k.height, saat = 23;
+      leinwand.width = B * dichte;
+      leinwand.height = H * dichte;
+      var st = leinwand.getContext('2d');
+      st.setTransform(dichte, 0, 0, dichte, 0, 0);
+      var zufall = function () { saat = (saat * 16807) % 2147483647; return saat / 2147483647; };
+      var blatt = function (x, y, l, w) {
+        st.save();
+        st.translate(x, y);
+        st.rotate(w);
+        st.beginPath();
+        st.moveTo(0, 0);
+        st.quadraticCurveTo(l * .56, l * .4, 0, l);
+        st.quadraticCurveTo(-l * .56, l * .4, 0, 0);
+        st.fill();
+        st.restore();
+      };
+      var grund = Math.max(17, Math.min(31, B / 42)), L = grund;
+      // hinten heller und tiefer haengend, vorne in der Farbe des Weges
+      [['#8d9075', 1, .5], ['#3c4433', .84, .72], ['#0d130e', .68, 1]].forEach(function (lage, nr) {
+        st.fillStyle = st.strokeStyle = lage[0];
+        st.lineWidth = 1.4;
+        for (var x = -40; x < B + 50; x += grund * (.5 + zufall() * 1.7) / lage[2]) {
+          L = grund * (.6 + Math.pow(zufall(), 1.6) * .95);
+          // an den Seiten haengen die Zweige tief, in der Mitte oeffnet sich der Blick
+          var a = Math.abs(x / B - .5) * 2;
+          var tief = H * lage[1] * (.2 + .62 * Math.pow(a, 1.7) + .16 * Math.sin(x / B * 9 + nr * 2)) * (.3 + zufall() * .75);
+          var neigung = (x < B / 2 ? 1 : -1) * (zufall() * 1.5 - .35), px = x, py = -4;
+          st.beginPath();
+          st.moveTo(px, py);
+          var stufen = Math.max(2, Math.round(tief / (L * .52)));
+          for (var i = 1; i <= stufen; i++) {
+            var t = i / stufen;
+            px = x + neigung * tief * t * (1 - t * .45);
+            py = tief * t - 4;
+            st.lineTo(px, py);
+          }
+          st.stroke();
+          for (var j = 0; j <= stufen; j++) {
+            var s = j / stufen, bx = x + neigung * tief * s * (1 - s * .45), by = tief * s - 4;
+            var gr = L * (1.05 - .35 * s) * (.8 + zufall() * .4);
+            // Blaetter stehen wechselstaendig und schauen in Wuchsrichtung
+            blatt(bx, by, gr, (j % 2 ? 1 : -1) * (.45 + zufall() * .75) - neigung * .6);
+            if (zufall() > .45) blatt(bx, by, gr * .8, (j % 2 ? -1 : 1) * (.7 + zufall() * .7) - neigung * .6);
+            if (j === stufen) blatt(bx, by, gr * 1.1, (zufall() - .5) * .5 - neigung * .6);
+          }
+        }
+        if (nr === 2) st.fillRect(0, 0, B, 5);
+      });
+    };
+    malen();
+    var warten = null;
+    addEventListener('resize', function () { clearTimeout(warten); warten = setTimeout(malen, 150); }, { passive: true });
+  }
+
   /* --- 5. Tiefe: grosse Fotos gehen beim Scrollen minimal mit ------------ */
   function tiefe() {
     var teile = [].slice.call(document.querySelectorAll('[data-tiefe]'));
@@ -382,6 +449,7 @@
   }
 
   tannen();
+  dach();
   if (!('IntersectionObserver' in window)) return;
   weg();
   blaetter();
