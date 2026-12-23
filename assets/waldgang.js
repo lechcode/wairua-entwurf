@@ -6,6 +6,7 @@
      3. Blaetter- Blattschatten auf der hellen Lichtung (Stimmen)
      4. Tannen  - Blaetterdach am Eingang und Waldrand am Fuss der Lichtung
      5. Tiefe   - leichte Parallaxe der grossen Fotos (nur Desktop)
+     6. Naehe   - Kacheln und Weg-Bilder wachsen beim Scrollen
    Grundsatz wie in site.js: alles hier ist Zugabe. Ohne JavaScript, ohne WebGL
    oder bei reduzierter Bewegung steht die Seite vollstaendig da.
    ========================================================================== */
@@ -462,6 +463,33 @@
     addEventListener('resize', melden, { passive: true });
   }
 
+  /* --- 6. Naehe: Bilder wachsen leicht, wenn sie in die Bildmitte kommen --
+     Setzt nur --nah (.93 bis 1). Die Groesse selbst und das Drueberfahren mit
+     der Maus stehen im CSS der Seite - so vertragen sich beide. */
+  function naehe() {
+    var teile = [].slice.call(document.querySelectorAll('.pillar,.rahmen,.ch-media'));
+    if (!teile.length || ruhig) return;
+    var wartet = false;
+    var setzen = function () {
+      wartet = false;
+      var h = innerHeight;
+      // erst alles messen, dann alles setzen
+      teile.map(function (el) {
+        var k = (el.classList.contains('rahmen') ? el.parentNode : el).getBoundingClientRect();
+        return k.bottom < -150 || k.top > h + 150 ? null : Math.abs(k.top + k.height / 2 - h / 2) / h;
+      }).forEach(function (weite, i) {
+        if (weite === null) return;
+        // innerhalb der mittleren Haelfte volle Groesse, nach aussen weich kleiner
+        var t = Math.min(1, Math.max(0, (weite - .16) / .5));
+        teile[i].style.setProperty('--nah', (1 - .07 * t * t * (3 - 2 * t)).toFixed(4));
+      });
+    };
+    var melden = function () { if (!wartet) { wartet = true; requestAnimationFrame(setzen); } };
+    setzen();
+    addEventListener('scroll', melden, { passive: true });
+    addEventListener('resize', melden, { passive: true });
+  }
+
   /* Trommelringe schlagen nur, solange sie zu sehen sind. */
   function trommel() {
     var bild = document.querySelector('.ringe');
@@ -477,6 +505,7 @@
   weg();
   blaetter();
   tiefe();
+  naehe();
   trommel();
   if (!ruhig) laub();
 })();

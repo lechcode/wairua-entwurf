@@ -245,6 +245,22 @@
   .js .drei.in > *:nth-child(2) .rahmen{transition-delay:.14s;}
   .js .drei.in > *:nth-child(3) .rahmen{transition-delay:.28s;}
 
+  /* --- Bilder leben: --nah waechst beim Scrollen zur Bildmitte
+     (assets/waldgang.js), --griff beim Drueberfahren mit der Maus. ---------- */
+  .rahmen,.ch-media{--griff:1;scale:calc(var(--nah,1)*var(--griff));}
+  .rahmen{transform-origin:50% 100%;}
+  .js .drei .rahmen{transition:clip-path 1.3s var(--ease-out),scale .5s var(--ease-out);}
+  .js .drei.in > *:nth-child(2) .rahmen{transition-delay:.14s,0s;}
+  .js .drei.in > *:nth-child(3) .rahmen{transition-delay:.28s,0s;}
+  .js .ch-media.reveal{transition:opacity .9s ease,transform .9s var(--ease-out),scale .5s var(--ease-out),box-shadow .5s ease;}
+  .ch-media img{transition:transform 1.1s var(--ease-out);}
+  @media(hover:hover){
+    .drei > div:hover .rahmen,.ch-media:hover{--griff:1.045;}
+    .ch-media:hover{z-index:2;box-shadow:0 40px 80px -28px #000;}
+    .js .stagger.in > *:hover .rahmen img,.ch-media:hover img{transform:scale(1.05);}
+  }
+  @media(prefers-reduced-motion:reduce){ .rahmen,.ch-media{scale:none;} }
+
   @media(max-width:900px){
     h2,.contact h2{font-size:10.8vw;font-size:min(10.8vw,72px);}
     nav .burger{padding:14px 10px;margin-right:-10px;}
