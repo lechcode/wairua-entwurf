@@ -216,7 +216,8 @@
      Gerechnet wird nur, solange der Footer im Bild ist. */
   (function () {
     var fuss = document.querySelector('footer');
-    if (!fuss || !('IntersectionObserver' in window)) return;
+    // Traegt der Fuss die Klasse .glut, steigen dort nur Funken auf (Startseite)
+    if (!fuss || fuss.classList.contains('glut') || !('IntersectionObserver' in window)) return;
 
     var leinwand = document.createElement('canvas');
     leinwand.className = 'feuer';

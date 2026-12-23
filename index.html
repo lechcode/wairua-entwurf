@@ -37,7 +37,7 @@
   /* ========================================================================
      Ein Gang durch den Wald, vom Tageslicht bis ans Lagerfeuer: jeder
      Abschnitt hat sein eigenes Licht. Die Bewegung dazu steckt in
-     assets/waldgang.js, das Feuer im Fuss und die Funken in assets/site.js.
+     assets/waldgang.js, die Funken in assets/site.js.
      ======================================================================== */
   :root{
     --wald:#0b120d;        /* Hero: tiefes Gruen, noch Tag */
@@ -221,7 +221,7 @@
   .contact .btn{font-size:18.5px;padding:18px 38px;}
 
   /* --- Footer ------------------------------------------------------------ */
-  footer{margin-top:-1px;padding:64px 0 clamp(150px,18vw,230px);background:var(--nacht);text-align:left;border-top:0;}
+  footer{margin-top:-1px;padding:64px 0 48px;background:var(--nacht);text-align:left;border-top:0;}
   /* Derselbe Feuerschein von der anderen Seite, damit keine Kante entsteht */
   footer::before{content:"";position:absolute;inset:0;background:radial-gradient(62vw 420px at 50% 0,rgba(190,84,24,.3),rgba(190,84,24,0));}
   footer .f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px;align-items:start;}
@@ -535,7 +535,7 @@
     </div>
   </section>
 
-  <footer>
+  <footer class="glut">
     <div class="wrap f-grid">
       <div>
         <div class="f-name">Michael Storz</div>
@@ -562,7 +562,7 @@
   </footer>
 
   <script>
-    // Navigation, mobiles Menue, Reveal, Funken und Feuer stecken in assets/site.js,
+    // Navigation, mobiles Menue, Reveal und Funken stecken in assets/site.js,
     // Laub, Weg, Blattschatten, Waldrand und Trommel in assets/waldgang.js.
 
     // YouTube-Vorschau: erst beim Klick wird das Video geladen (datensparsam)
